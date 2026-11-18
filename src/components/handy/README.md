@@ -1,7 +1,7 @@
 # The Handy component kit
 
 `src/components/handy/` is the Handy design system as Vue 3 + Quasar 2
-components: 42 single-file components, a canvas graph kit, a self-contained
+components: 54 single-file components, a canvas graph kit, a self-contained
 gradient-background sub-kit, and the composables and helpers they share. It is
 the implementation of `design.md` chapters 5–10, and it is the folder that other
 Handy apps carry a copy of (scripter4, onboardingv4 and handy-index), kept in
@@ -27,10 +27,11 @@ component once, `/showcase/*` shows each family in depth, and `/design` shows
 5. [Inputs & controls](#5-inputs--controls): HSegmented · HNumberStepper · HFatSlider · HLabeledSlider · HSliderMenu · HHelpTip
 6. [Containers & surfaces](#6-containers--surfaces): HInfoCard · HSectionCard · HTextCard · HNavCard · HProductCard · HModal
    Phone chrome: HPageBar (the page header, slots `lead`, `suffix`, `actions`) · HActionDock (main actions fixed to the bottom on a phone, slots default and `more`, prop `inline`)
+   Wide-screen chrome: [HPageHeader](#hpageheader) (the page's title, lead and labelled actions)
 7. [Lists & rows](#7-lists--rows): HList · HListRow · HRadioRow · HToggleRow
 8. [Data display & visualization](#8-data-display--visualization): HTabularNum · HCircleProgress · HGraph · HPlayhead
-9. [Feedback & status](#9-feedback--status): HFeedbackCard · HStatusBadge · HModeBadge · HEmptyState · HSuccessMark · HSuccessMoment · HInlineDots · HandyLoader · toasts
-10. [Navigation & chrome](#10-navigation--chrome): HDrawerItem · HThemeToggle
+9. [Feedback & status](#9-feedback--status): HFeedbackCard · HStatusBadge · HModeBadge · HEmptyState · HErrorPage · HSuccessMark · HSuccessMoment · HInlineDots · HandyLoader · toasts
+10. [Navigation & chrome](#10-navigation--chrome): HDrawerItem · HThemeToggle · HSteps
 11. [Brand](#11-brand): HLogo · HConnectedDot · HConnectionKey · HChip · HIconTile · HFeaturePoint
 12. [Content](#12-content): HPeekCarousel
 13. [Background](#13-background-handybackground): HandyBackground and its parts
@@ -317,6 +318,8 @@ graphics are `aria-hidden`.
 | [HNavCard](#hnavcard)                             | Surfaces   | "Tap to go deeper" tile: icon chip, label, caption, chevron                  | —                           | `/showcase/navigation`       |
 | [HProductCard](#hproductcard)                     | Surfaces   | Product render, name, price, sale pill, rating                               | —                           | `/showcase/cards`            |
 | [HModal](#hmodal)                                 | Surfaces   | The dialog card (goes inside `q-dialog`)                                     | `q-btn`                     | `/showcase/overlays`         |
+| [HMenuItem](#hmenuitem)                           | Surfaces   | One line of a menu: icon, label, shortcut or chevron, a check for a choice   | `q-item`                    | `/showcase/overlays`         |
+| [HPageHeader](#hpageheader)                       | Surfaces   | A page's title, lead and labelled actions on a wide screen                   | —                           | `/showcase/page-anatomy`     |
 | [HList](#hlist)                                   | Lists      | The grouped-list card (one card, or one card per row)                        | `q-list`                    | `/showcase/page-anatomy`     |
 | [HListRow](#hlistrow)                             | Lists      | The settings/menu row: leading, label, caption, trailing, chevron            | `q-item`                    | `/showcase/page-anatomy`     |
 | [HRadioRow](#hradiorow)                           | Lists      | A whole-row radio option                                                     | `HListRow` + `q-radio`      | `/showcase/forms`            |
@@ -330,12 +333,16 @@ graphics are `aria-hidden`.
 | [HStatusBadge](#hstatusbadge)                     | Feedback   | Tinted semantic pill                                                         | —                           | `/showcase/data`             |
 | [HModeBadge](#hmodebadge)                         | Feedback   | Marks what is only there because Pro or developer mode is on                 | —                           | `/showcase/pro-mode`         |
 | [HEmptyState](#hemptystate)                       | Feedback   | "Nothing here yet" block with an action                                      | `HBtn`                      | `/showcase/feedback`         |
+| [HErrorPage](#herrorpage)                         | Feedback   | A full-page 404 or 500: the mark, the message, the address, two ways on      | `HLogo`, `HBtn`             | `/showcase/feedback`         |
 | [HSuccessMark](#hsuccessmark)                     | Feedback   | The one completion animation                                                 | SVG                         | `/showcase/feedback`         |
 | [HSuccessMoment](#hsuccessmoment)                 | Feedback   | Success screen: mark + title + sub-line                                      | `HSuccessMark`              | `/showcase/feedback`         |
 | [HInlineDots](#hinlinedots)                       | Feedback   | Tier-1 loader: the pulsing "…" after a word                                  | —                           | `/showcase/feedback`         |
 | [HandyLoader](#handyloader)                       | Feedback   | Tier-3 branded "h" loader                                                    | SVG (SMIL)                  | `/showcase/feedback`         |
+| [HSkeleton](#hskeleton-and-hskeletonrow)          | Feedback   | A skeleton shape (line, block, circle) with the shimmer, while content loads | —                           | `/showcase/data`             |
+| [HSkeletonRow](#hskeleton-and-hskeletonrow)       | Feedback   | A list row while it loads: HListRow with bars, the same height               | `HListRow` + `HSkeleton`    | `/showcase/data`             |
 | [HDrawerItem](#hdraweritem)                       | Navigation | Drawer / hamburger-panel row                                                 | router-link / `a`           | `/showcase/navigation`       |
 | [HThemeToggle](#hthemetoggle)                     | Navigation | The dark-mode icon button                                                    | `HBtn`                      | every shell's nav            |
+| [HSteps](#hsteps)                                 | Navigation | Where you are in a setup: numbered circles joined by a line, names under     | `<ol>`                      | `/showcase/page-anatomy`     |
 | [HLogo](#hlogo)                                   | Brand      | Every Handy and Handyverse lockup, in `currentColor`                         | inline SVG                  | `/showcase/identity`         |
 | [HConnectedDot](#hconnecteddot)                   | Brand      | Connected / Bluetooth / connecting / offline indicator, optionally a button  | `HBtn` (button mode)        | `/showcase/data`             |
 | [HConnectionKey](#hconnectionkey)                 | Brand      | Colour-coded connection key with copy                                        | `q-btn`                     | `/showcase/data`             |
@@ -1095,6 +1102,7 @@ Props: `title?: string` (default `""`) and `items: InfoItem[]` (required).
 | `bool`                     | `boolean`                                                       | A state pill: true is positive, true with `error` is negative, false is muted. Wins over `badge` |
 | `trueLabel` / `falseLabel` | `string`                                                        | Pill text (defaults to the kit labels "Yes" / "No")                                              |
 | `error`                    | `boolean`                                                       | The true state is a problem ("Charger fault")                                                    |
+| `loading`                  | `boolean`                                                       | Still being read: a shimmering bar in the value's place (`HSkeleton`), never the dash            |
 
 Slots: default (above the list) and `#action` (one control on the title row's
 right edge, zero-height so it never grows the row). Booleans never render as
@@ -1103,6 +1111,9 @@ raw `true`/`false`.
 - **A row with nothing to show** (no `value`, or an empty one, and no `bool` or
   `badge`) reads as an em dash (—) in the tertiary text colour, never a blank
   cell. Passing `"—"` yourself still works, but there's no need.
+- **A value still being read** is `loading: true`: the label shows as it will
+  be, with a shimmering bar for the value, every other one shorter (design.md
+  6.6). The dash means a value isn't available, never one that hasn't arrived.
 
 ### HSectionCard
 
@@ -1317,7 +1328,112 @@ Slots: default (the body), `#actions`, and `#icon`: a symbol on the title's line
 > Quasar puts `role="dialog"` on its inner element and forwards `q-dialog`'s
 > attributes there, so give the `q-dialog` an `aria-label` (as above).
 
+### HPageHeader
+
+The top of a page on a wide screen (design.md 6.8, Page bar, and 7.1): the
+page's title in h3 type, an optional lead line, and its actions as labelled
+buttons on the title's right. The page bar above it keeps only the menu or
+the way back. The owner's pick: D on `/test/page-header`.
+
+```vue
+<HPageBar :title="$q.screen.lt.sm ? 'Wi-Fi' : ''">
+  <template #lead><HBtn variant="tertiary" round dense icon="arrow_back" aria-label="Back" /></template>
+  <template v-if="$q.screen.lt.sm" #actions>
+    <HBtn variant="tertiary" round dense icon="refresh" aria-label="Scan again" />
+    <HBtn variant="tertiary" round dense icon="add" aria-label="Add a network" />
+  </template>
+</HPageBar>
+
+<HPageHeader title="Wi-Fi" lead="Pick the network your Handy joins.">
+  <template #actions>
+    <HBtn variant="secondary" icon="refresh" label="Scan again" @click="scan" />
+    <HBtn icon="add" label="Add a network" @click="add" />
+  </template>
+</HPageHeader>
+```
+
+| Prop    | Type          | Default  | Notes                                       |
+| ------- | ------------- | -------- | ------------------------------------------- |
+| `title` | `string`      | required | The page's title                            |
+| `lead`  | `string`      | `""`     | One line under it, in the secondary colour  |
+| `level` | `1 \| 2 \| 3` | `1`      | The heading level; 1 as the page's own head |
+
+Slots: `actions` (labelled buttons, one primary at most), `lead` (in place of
+the `lead` prop, for a line with a link in it).
+
+- **On a phone (below 600px) it keeps only the lead.** The title is in the
+  bar and nowhere else, and the actions are the bar's icons (design.md 6.8).
+  So below 600px the title stays for screen readers alone, as the page's
+  heading, and the `actions` slot is hidden. The page puts the title and the
+  icons into `HPageBar` at that width itself, as above.
+- It has 24px below it (16px on a phone, none there without a lead), so the
+  page's content follows it directly. With too little room beside the title,
+  the actions wrap under it.
+
 ---
+
+### HMenuItem
+
+One item of a menu (design.md 6.5, Menu), inside a `q-menu`'s `q-list`: 44px
+tall with a mouse or a finger. A 20px icon in the secondary grey, 12px before
+the label; at the end a shortcut in the tertiary grey, or a chevron for an
+item that opens more, otherwise nothing. Items you choose between (`choice`)
+drop their icons, and the selected one shows a check in the icon's place; its
+label keeps the primary text colour. The owner's pick on `/test/menu-items`:
+anatomy D, height G.
+
+```vue
+<HBtn variant="secondary" icon="more_vert" label="Graph">
+  <q-menu :offset="[0, 8]">
+    <q-list role="none">
+      <HMenuItem v-close-popup icon="content_copy" label="Copy all points" shortcut="Ctrl+C" @click="copy" />
+      <HMenuItem icon="content_paste" label="Paste points" shortcut="Ctrl+V" disable />
+      <HMenuItem icon="download" label="Download" more>
+        <q-menu anchor="top end" self="top start">…</q-menu>
+      </HMenuItem>
+      <q-separator />
+      <HMenuItem
+        v-for="h in heights"
+        :key="h"
+        v-close-popup
+        choice
+        :selected="height === h"
+        :label="h"
+        @click="height = h"
+      />
+      <q-separator />
+      <HMenuItem v-close-popup icon="delete" label="Delete graph" danger @click="del" />
+    </q-list>
+  </q-menu>
+</HBtn>
+```
+
+| Prop       | Type      | Default | Notes                                                              |
+| ---------- | --------- | ------- | ------------------------------------------------------------------ |
+| `label`    | `string`  | `""`    |                                                                    |
+| `icon`     | `string`  | `""`    | 20px, secondary grey                                               |
+| `shortcut` | `string`  | `""`    | At the end, tertiary grey, 14px ("Ctrl+C")                         |
+| `more`     | `boolean` | `false` | A chevron at the end: it opens more (put the `q-menu` in its slot) |
+| `choice`   | `boolean` | `false` | One of a set you choose between: no icon, `role="menuitemradio"`   |
+| `selected` | `boolean` | `false` | With `choice`: the check, and `aria-checked="true"`                |
+| `danger`   | `boolean` | `false` | Label and icon in the error red                                    |
+| `disable`  | `boolean` | `false` | 50% (the kit's disabled rule), takes no click                      |
+| `to`       | `string`  | `""`    | Renders the item as a router link                                  |
+
+Slots: `#label` (markup in the label's place) and default (out-of-flow
+children attached to the whole item: the `q-menu` that `more` opens, a
+`q-tooltip`). Event: `click`. It reports and the page acts, closing the menu
+too: put `v-close-popup` on the item, not on one that opens more
+(`v-close-popup="2"` on a second menu's items closes both).
+
+- **The skin** (`styles/_quasar.scss`): every `q-menu` has 16px corners,
+  `--shadow-lg` and the card surface, and 8px above and below its `q-list`. A
+  plain `q-item` in a `q-menu` (a select's options too) gets the item's line:
+  44px, also when `dense`, a 20px icon in the avatar section 12px before the
+  label, and a side section in the tertiary grey. It can't give a check or a
+  red; `HMenuItem` does. An `HListRow` in a menu keeps its 52px: it is a list
+  row, not a menu item.
+- Items carry `role="menuitem"`, so give their `q-list` `role="none"`.
 
 ## 7. Lists & rows
 
@@ -1382,6 +1498,7 @@ Event: `click` (only when clickable or linked).
 | ----------- | --------------------------------------------------------------------------------------------- |
 | `#leading`  | A radio or other leading control (replaces `icon`)                                            |
 | `#label`    | The label's own markup in place of its plain text (`HFileRow`'s cut name)                     |
+| `#caption`  | The caption's own markup in place of its plain text (`HSkeletonRow`'s bar)                    |
 | `#suffix`   | Something beside the label: a pill or a `?`                                                   |
 | `#below`    | Supplementary content under the caption (a spec line, chips). The row grows, so keep it quiet |
 | `#trailing` | A toggle, value or badge (replaces the chevron)                                               |
@@ -1646,13 +1763,13 @@ a pinned window.
 | `minSpan` / `maxSpan`                                | `number`                    | `250` / `1_800_000` | Playback zoom limits (ms)                                                                         |
 | `xDomain`                                            | `[number, number]`          | —                   | Pins the window. It beats everything else                                                         |
 | `yDomain`                                            | `[number, number]`          | `[0, 100]`          | Either way round                                                                                  |
-| `ySplits`                                            | `number[]`                  | —                   | Gridlines (default: four even divisions)                                                          |
+| `ySplits`                                            | `number[]`                  | —                   | Level lines (default: 0/25/50/75/100, or 0/50/100 under 200px; see Axes)                          |
 | `yZoomExtent`                                        | `[number, number]`          | —                   | Where y zoom-out converges (default: the data's y extent)                                         |
-| `xMode`                                              | `"time" \| "ms" \| "value"` | `"time"`            | `m:ss` clock, raw space-grouped milliseconds, or plain numbers                                    |
+| `xMode`                                              | `"time" \| "ms" \| "value"` | `"time"`            | `m:ss` clock, raw space-grouped milliseconds, or plain numbers (see Axes)                         |
 | `formatX` / `formatY`                                | `(v: number) => string`     | —                   | Override the tick and readout format                                                              |
 | `yAxisSize`                                          | `number`                    | `36`                | The y gutter in px                                                                                |
 | `showAxes`                                           | `boolean`                   | `true`              | `false` for strips too short to label honestly (under ~100px)                                     |
-| `regions`                                            | `GraphRegion[]`             | `[]`                | Shaded x ranges at 14% (30% plus edge rules when `selected`)                                      |
+| `regions`                                            | `GraphRegion[]`             | `[]`                | Shaded x ranges at 14% (30% + edge rules when `selected`), purple by default                      |
 | `markers`                                            | `GraphMarker[]`             | `[]`                | Vertical lines, optionally dashed                                                                 |
 | `selected`                                           | `SelectedPointRef \| null`  | `null`              | Draws the selection ring (focus colour)                                                           |
 | `showPlayhead`                                       | `boolean`                   | `true`              | Draws the playhead rule at `currentTime`                                                          |
@@ -1680,6 +1797,28 @@ a pinned window.
 
 Exposed: `snapshot()` (see below). The hover readout chip (dot, series label,
 x and y) is built in and flips sides so it never covers its own point.
+
+#### Axes
+
+design.md 6.7 asks for lines on every chart: one at every time label, and
+level lines across the y domain. How many level lines depends on the
+chart's `height`:
+
+- **200px and taller** (a large chart, such as an editor's timeline): five,
+  at 0, 25, 50, 75 and 100.
+- **Under 200px** (a small chart: a strip, or a chart in a card): three, at
+  0, 50 and 100.
+
+A zoomed `yDomain` is divided the same way. The cut-off is
+`SMALL_GRAPH_HEIGHT` in `graph-theme.ts`, and `levelSplits(yDomain, height)`
+gives the default lines. Pass `ySplits` for lines of your own. A chart with
+no lines is rare: `show-axes="false"` is the only way to get one, and it
+drops the labels too.
+
+Time on the x axis is a clock (`m:ss`, with tenths or hundredths only where
+the ticks fall between seconds). A page may add an `m:ss` / ms switch, or
+start in `x-mode="ms"` where people edit timing. Never write a clock with
+milliseconds (`0:12.250`) on the axis with `format-x`.
 
 Three props worth knowing early: `show-axes="false"` drops both axes and their
 gridlines for strips too short to label honestly (under ~100px); `x-mode`
@@ -1897,12 +2036,13 @@ chart on any new options object.
 #### Colours
 
 Series colours are optional. Omitted, a series takes its slot in the
-design.md 6.7 (Graph) chart ramp — hero Brand Blue, then Dark Charcoal → Slate Gray →
-Divider Gray (a white-opacity ladder on dark). Slots are assigned by position
-in the `series` array and stay put when a series is hidden.
+design.md 6.7 (Graph) chart ramp: Brand Blue, then Connected Purple, then
+Slate Gray, then the faint Divider Gray. On dark the blue and the purple take
+their lighter tints (`#47a5fa`, `#c86ee8`) and the greys are white at 55% and
+30%. Slots are assigned by position in the `series` array and stay put when a
+series is hidden.
 
-That ramp is an **emphasis ladder, not a set of equal hues**: one series is the
-point and the rest are context. Two consequences:
+The blue series is the point and the rest are context. Two consequences:
 
 - Any chart with more than one series needs a legend or direct labels next to
   it. `HGraph` ships neither — components emit, pages decide.
@@ -1917,9 +2057,11 @@ OS theme decides, as it does for the tokens, and a change of it re-reads them
 too. Override any of them per instance with the
 `theme` prop. The playhead uses the surface's ink (`--color-text-primary`,
 the colour of `HPlayhead`'s beam), the hover crosshair the axis colour (`--color-text-secondary`), the selection ring and
-marquee `--color-stroke-focus`, and optional
-`--color-chart-hero` / `--color-chart-2..4` tokens override the ramp (none
-exist yet).
+marquee `--color-stroke-focus`, a region with no `color` of its own
+`--color-accent` (Connected Purple; `theme.region` sets another for every
+region on one graph), and optional
+`--color-chart-hero` / `--color-chart-2..4` tokens override the ramp (the kit
+defines none, so the ramp above is the fallback in `graph-theme.ts`).
 
 > **Known issue: the axis labels don't use Figtree.** The canvas font is
 > `"12px Figtree, sans-serif"`, but the app self-hosts the variable font under
@@ -2154,6 +2296,54 @@ body carries a little cheek, and the action is always there.
 Event: `action`. The title and body share one `<p>` (the title is displayed as
 a block).
 
+### HErrorPage
+
+A full-page error, for 404 and 500 (design.md 7.4): the brand mark (56px), a
+heading, one line, and under it in small grey type the error and the page's
+address ("Error 404 · next.handyverse.com/library/old-script"), then two
+buttons, the likely fix first and the other way out second. Centred in the
+page. The owner's pick: C+ on `/test/error-page`.
+
+```vue
+<q-page class="column">
+  <HErrorPage
+    code="404"
+    title="This page doesn't exist."
+    body="The link may be old or mistyped."
+    primary-label="Back to home"
+    primary-to="/"
+    secondary-label="Go back"
+    @secondary="$router.back()"
+  />
+</q-page>
+```
+
+| Prop             | Type               | Default         | Notes                                                                        |
+| ---------------- | ------------------ | --------------- | ---------------------------------------------------------------------------- |
+| `code`           | `number \| string` | required        | The HTTP status, shown as "Error 404" (kit label `errorCode`)                |
+| `title`          | `string`           | required        | The heading                                                                  |
+| `body`           | `string`           | required        | The one line under it                                                        |
+| `address`        | `string`           | the current one | Shown after the code without `https://`, broken anywhere; `""` leaves it out |
+| `primaryLabel`   | `string`           | required        | The likely fix: "Back to home" on a 404, "Try again" on a 500                |
+| `primaryTo`      | `string`           | —               | Makes the primary button a link                                              |
+| `secondaryLabel` | `string`           | `""`            | The other way out: "Go back" on a 404, "Back to home" on a 500               |
+| `secondaryTo`    | `string`           | —               | Makes the secondary button a link                                            |
+| `level`          | `1 \| 2 \| 3`      | `1`             | The heading's level; 1 as the page's only heading                            |
+
+Events: `primary`, `secondary`, one per button.
+
+- **The words are the page's** (design.md 10.4): the kit says only "Error
+  {code}". The examples above and on `/showcase/feedback` are the approved
+  ones, for 404 and 500.
+- **The address** is `window.location.href` without its scheme unless the
+  page passes one, and follows a route change in a host with vue-router (a
+  hash route keeps its `#/…`). Pass `address` when the address that failed
+  isn't the one in the window, such as a failed request.
+- **The page owns the height.** The error fills what it is given (it is a
+  flex item that grows, with `min-height: 100%`) and centres in it. In a
+  `q-page`, make the page a column.
+- On a phone the two buttons stack at full width, the likely fix on top.
+
 ### HSuccessMark
 
 The kit's single completion animation. One shape means "that landed", in
@@ -2244,6 +2434,68 @@ It has `role="status"` with the kit label "Loading". Under
 indicator turns static). That takes script: the morph is SMIL, which no CSS
 media query can pause, so the component leaves the `<animate>` out.
 
+### HSkeleton and HSkeletonRow
+
+While content loads, a skeleton holds its place (design.md 6.6, Skeletons):
+a grey shape for each icon, label, caption and picture, laid out as the
+content will be, with the shimmer passing over it, so nothing jumps when the
+content lands. When the layout isn't known, or for something simple, use the
+spinner (tier 2) instead. The owner's pick on `/test/skeletons`: C, shapes
+with the shimmer, for lists, grids and cards of values.
+
+```vue
+<!-- a list while it loads: HListRow's own height, 65px with a caption -->
+<HList :aria-busy="loading">
+  <template v-if="loading">
+    <HSkeletonRow v-for="w in [[110, 210], [72, 150]]" :key="w[0]" icon caption :label-width="w[0]" :caption-width="w[1]" />
+  </template>
+  <HListRow v-for="r in rows" v-else :key="r.id" v-bind="r" chevron />
+</HList>
+
+<!-- a card of values: the labels, and a bar for each value still being read -->
+<HInfoCard
+  title="Device"
+  :items="[
+    { label: 'Firmware', loading: true },
+    { label: 'Battery', value: '82%' }
+  ]"
+/>
+
+<!-- a media tile: the picture, then the name's and the caption's lines -->
+<div class="tile-skeleton">
+  <HSkeleton shape="block" ratio="16 / 9" />
+  <HSkeleton class="text-body-compact" width="80%" />
+  <HSkeleton class="text-body-sm" width="55%" />
+</div>
+```
+
+`HSkeleton` props:
+
+| Prop     | Type                            | Default  | Notes                                                                            |
+| -------- | ------------------------------- | -------- | -------------------------------------------------------------------------------- |
+| `shape`  | `"line" \| "block" \| "circle"` | `"line"` | A line of text, a picture or panel, an icon or avatar                            |
+| `width`  | `number \| string`              | `100%`   | px for a number, any CSS length otherwise; a circle's diameter (24px by default) |
+| `height` | `number \| string`              | —        | A block's height (48px by default); a line's own line box                        |
+| `ratio`  | `string`                        | `""`     | A block's aspect ratio (`"16 / 9"`) in place of a height                         |
+
+- **A line is as tall as the line it stands in for** (`1lh`: the text around
+  it, or a type class on the shape itself, `class="text-body-sm"`), with a bar
+  half that height in its middle. So a row or a card keeps its height.
+- **The fill** is the surface's chip fill (`--h-chip-bg`), so a shape never
+  blends into what it sits on: Soft Gray on a card, card white on a Soft Gray
+  band, 10% white on dark. The shimmer is a faint band of ink (8% of the
+  text colour) passing over it, the peek carousel's timing (1.4s).
+- **Reduced motion:** the shimmer holds still; the shapes stay.
+- Shapes are `aria-hidden`. Put `aria-busy` on what is loading.
+
+`HSkeletonRow` props: `icon` (a 24px circle where the row's icon will be),
+`caption` (a bar on the caption's line), `labelWidth` and `captionWidth` (px
+for a number, any CSS length otherwise; `40%` and `65%`). It is an `HListRow`
+with bars in its `#label` and `#caption` slots, so it is exactly as tall as
+the row that replaces it (65px with a one-line caption, 52px without), and
+`HList` draws its hairlines. Vary the widths down a list, so the rows don't
+read as a pattern.
+
 ### Toasts: `hToast` and `hNotify`
 
 Toasts are fired through one helper, so components never toast themselves
@@ -2319,6 +2571,34 @@ in sync.
 No props. The accessible name is the state it moves **to** ("Switch to light
 mode" while dark is on), and the tooltip names the current mode. The shell
 still has to call `useHandyTheme().init()` once when it mounts.
+
+### HSteps
+
+Where you are in a setup of a few steps (design.md 6.8, Steps): numbered
+32px circles joined by a line, each step's name under its circle. The current
+step is Brand Blue with its number, a done step the success colour with a
+check, and a step to come grey. The first name sits at the left edge and the
+last at the right, so the row lines up with the cards under it. The owner's
+pick: C on `/test/stepper` (onboardingv4's numbered circles).
+
+```vue
+<HSteps :steps="['Terms', 'Wi-Fi', 'Update', 'Test', 'Ready']" :current="2" />
+```
+
+| Prop      | Type       | Default  | Notes                                                                               |
+| --------- | ---------- | -------- | ----------------------------------------------------------------------------------- |
+| `steps`   | `string[]` | required | The steps' names, in order: up to five, a word or two each                          |
+| `current` | `number`   | `1`      | The current step's number, from 1. Those before it are done; past the last, all are |
+
+- **It shows the place; it isn't a control.** No clicks, no events: the page
+  moves `current` on.
+- It is an `<ol>`, so a screen reader counts the steps; the current one has
+  `aria-current="step"`, and a done one is read as "Terms, done" (kit label
+  `stepDone`), since the check is only seen.
+- A step to come takes `--h-chip-bg`, the chip's fill, so its circle stays
+  grey on a card and on the Soft Gray band alike.
+- The names hang under the circles and take 28px below the row. They don't
+  wrap: five short names fit a phone, longer ones or more steps don't.
 
 ---
 
@@ -2854,7 +3134,7 @@ Nothing here keeps a file or a handle.
 | `graph-edit.ts`      | `indexAtOrBefore`, `indexOfX`, `snapTo`, `clampToDomain`, `clampDragX`, `insertionAt`                    | Pure point maths (tested). Use it in your own keyboard and edit handlers                             |
 | `graph-pinch.ts`     | `pinchWindow(start, home, startFrac, frac, scale)`                                                       | The x window a pinch asks for, measured from where it began (tested)                                 |
 | `graph-decimate.ts`  | `decimateMinMax(points, from, to, widthPx)`                                                              | Min/max per pixel column, which preserves stroke peaks (tested)                                      |
-| `graph-theme.ts`     | `resolveGraphTheme(host, override)`, `watchGraphTheme(cb)`                                               | Reads the tokens off the host element for the canvas, and follows theme flips                        |
+| `graph-theme.ts`     | `resolveGraphTheme(host, override)`, `watchGraphTheme(cb)`, `levelSplits(yDomain, height)`               | Reads the tokens off the host element for the canvas, follows theme flips, and gives the level lines |
 | `graph-funscript.ts` | `parseFunscript`, `funscriptToPoints`, `pointsToFunscript`, `serializeFunscript`                         | The funscript wire format. `funscriptToPoints` sorts and de-duplicates x (last wins). **Not tested** |
 
 ---
@@ -2942,6 +3222,8 @@ differently.
 | `dropZoneTouch`                        | Tap to choose files                          | HDropZone on a touch screen                            |
 | `dropHere`                             | Drop here                                    | HDropZone while files are dragged in                   |
 | `removeFile`                           | Remove {label}                               | HFileRow's remove button; `{label}` is the file's name |
+| `stepDone`                             | {label}, done                                | HSteps, a done step; `{label}` is the step's name      |
+| `errorCode`                            | Error {value}                                | HErrorPage; `{value}` is the HTTP status               |
 
 When a key is renamed, every host that translates it has to rename it too.
 `tipPin`/`tipClose` became `tipLocked`/`tipLockedTouch` on 2026-09-09. Nothing
@@ -2964,7 +3246,7 @@ changelog slicing, peer ranges, the hook guard, and an end-to-end
 | `graph-pinch.ts`                                                                                              | `graph-pinch.spec.ts` (7)                                                                                |
 | `slider-format.ts`                                                                                            | `slider-format.spec.ts` (15)                                                                             |
 | `files.ts`: kinds, sizes, lengths, the middle cut, a drop's files, drag counting, the guard, no folder picker | `files.spec.ts` (21)                                                                                     |
-| `graph-theme.ts`: which fallback colours apply (island, `data-theme`, OS) and the OS watch                    | `graph-theme.spec.ts` (7)                                                                                |
+| `graph-theme.ts`: fallback colours (island, `data-theme`, OS), the ramp, level lines, the OS watch            | `graph-theme.spec.ts` (14)                                                                               |
 | Background: API surface, host detection, config I/O, legibility, fills, lens scope, burst, scenes             | `background-*.spec.ts`, `config-io`, `gradient-legibility`, `lens-*`, `motion-burst`, `scene-erin` (148) |
 
 **Not covered:** every `.vue` component (there is no DOM environment and no

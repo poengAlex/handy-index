@@ -5,7 +5,8 @@ import type enUS from "../en-US/errors";
 const errors: typeof enUS = {
   notFound: {
     title: "Aquí no hay nada",
-    body: "Ese enlace no coincide con nada del índice."
+    body: "Ese enlace no coincide con nada del índice.",
+    goBack: "Volver atrás"
   }
 };
 

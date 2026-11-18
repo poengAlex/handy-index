@@ -14,6 +14,10 @@
 export default {
   close: "Close",
   more: "More",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Error {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, done",
   copy: "Copy",
   // the accessible name of the copy button beside a device's connection key
   copyKey: "Copy key",

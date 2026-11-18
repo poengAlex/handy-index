@@ -45,13 +45,19 @@
 <script setup lang="ts">
 // The whole background in one tag.
 //
-//   <HandyBackground />                      the default scene
+//   <HandyBackground />                      a page's background (6.11)
 //   <HandyBackground scene="aurora" />       a named look, motion included
 //   <HandyBackground :config="exported" />   a config from the lab playground
 //   <HandyBackground scene="deck" motion="still" :strength="0.6" />
 //
 // Put it first inside a `position: relative` container and give the content
 // after it `position: relative; z-index: 1`. That is the entire contract.
+//
+// Without a `scene` or a `config` it is a page's background as design.md
+// 6.11 has it: the Aurora look (`erin`), no entrance, staying put and still.
+// An app's background setting passes `attach` and `motion` itself, so the
+// person's choice wins. Name a scene and it brings its own motion, entrance
+// and attachment, as before.
 //
 // Precedence, loosest to tightest: defaults, then `scene`, then `config`,
 // then any individual prop. So a config exported from the playground can be
@@ -125,7 +131,6 @@ const props = withDefaults(
     mountNonce?: number;
   }>(),
   {
-    scene: "handy",
     config: null,
     attach: null,
     palette: null,
@@ -158,9 +163,13 @@ const fromConfig = computed(() => {
   return parsed.ok ? parsed.config : null;
 });
 
+// No scene and no config: a page's background (design.md 6.11)
+const pageDefault = computed(() => !props.scene && !fromConfig.value);
+const sceneId = computed<SceneId>(() => props.scene ?? "erin");
+
 const settings = computed<LensSettings>(() => {
   const base: LensSettings =
-    fromConfig.value?.settings ?? sceneSettings(props.scene);
+    fromConfig.value?.settings ?? sceneSettings(sceneId.value);
   const out: LensSettings = { ...defaults, ...base };
 
   // colour
@@ -174,6 +183,12 @@ const settings = computed<LensSettings>(() => {
   if (props.alpha !== null) out.alpha = props.alpha;
   if (props.strength !== null) out.strength = props.strength;
   if (props.lensScope) out.lensScope = props.lensScope;
+
+  // a page's background holds still and is there on arrival
+  if (pageDefault.value) {
+    out.motion = { ...out.motion, id: "still" };
+    out.mount = { ...out.mount, id: "none" };
+  }
 
   // ambient motion
   if (props.motion || props.speed !== null || props.amount !== null) {
@@ -226,7 +241,9 @@ const ATTACHMENTS: Attachment[] = [
 // than trusting it into a lookup.
 const attachment = computed<Attachment>(() => {
   const wanted =
-    props.attach ?? fromConfig.value?.attach ?? sceneById(props.scene).attach;
+    props.attach ??
+    fromConfig.value?.attach ??
+    (pageDefault.value ? "pinned" : sceneById(sceneId.value).attach);
   return ATTACHMENTS.includes(wanted as Attachment)
     ? (wanted as Attachment)
     : "parallax";
@@ -245,7 +262,7 @@ const RATE: Record<Attachment, number> = {
 // band was silently ignored.
 const bandVh = computed(
   () =>
-    props.band ?? fromConfig.value?.band ?? sceneById(props.scene).band ?? 160
+    props.band ?? fromConfig.value?.band ?? sceneById(sceneId.value).band ?? 160
 );
 
 const canvasRatio = computed(() => 1 + (RATE[attachment.value] ?? 0));

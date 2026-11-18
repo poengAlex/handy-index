@@ -68,19 +68,26 @@ Any prop you pass still wins over it.
 Everything is optional. Precedence runs loosest to tightest: defaults →
 `scene` → `config` → individual props.
 
-| prop         | default        | notes                                                                  |
-| ------------ | -------------- | ---------------------------------------------------------------------- |
-| `scene`      | `"handy"`      | see above                                                              |
-| `config`     | —              | an object or JSON string exported from the lab playground              |
-| `attach`     | from the scene | `pinned` \| `parallax` \| `travels` \| `banded` \| `inline`            |
-| `motion`     | from the scene | overrides just the ambient motion                                      |
-| `mount`      | from the scene | overrides just the entrance                                            |
-| `strength`   | from the scene | `0`–`1`; the one knob most apps want                                   |
-| `speed`      | `1`            | cycle-length multiplier, `0.1`–`24`                                    |
-| `lensScope`  | from the scene | `frame` (default) or `blobs`; `blobs` confines the grain to the colour |
-| `theme`      | `"auto"`       | `auto` inherits the host's; `light`/`dark` pin it                      |
-| `band`       | `160`          | `banded` only: how far down the page it reaches, in vh                 |
-| `mountNonce` | `0`            | change it to replay the entrance                                       |
+**A page's background is the bare tag.** Without a `scene` and a `config`,
+`<HandyBackground />` is what design.md 6.11 asks of a page: the Aurora look
+(`erin`), no entrance, staying put (`pinned`) and still. An app's background
+setting passes `attach` and `motion` from the person's choice every time, so
+the choice wins (design.md 6.11 lists the choices). Naming a scene brings its
+own motion, entrance and attachment, as the table below says.
+
+| prop         | default                              | notes                                                                  |
+| ------------ | ------------------------------------ | ---------------------------------------------------------------------- |
+| `scene`      | none (`erin`)                        | see above; none means a page's background                              |
+| `config`     | —                                    | an object or JSON string exported from the lab playground              |
+| `attach`     | from the scene, `pinned` without one | `pinned` \| `parallax` \| `travels` \| `banded` \| `inline`            |
+| `motion`     | from the scene, `still` without one  | overrides just the ambient motion                                      |
+| `mount`      | from the scene, `none` without one   | overrides just the entrance                                            |
+| `strength`   | from the scene                       | `0`–`1`; the one knob most apps want                                   |
+| `speed`      | `1`                                  | cycle-length multiplier, `0.1`–`24`                                    |
+| `lensScope`  | from the scene                       | `frame` (default) or `blobs`; `blobs` confines the grain to the colour |
+| `theme`      | `"auto"`                             | `auto` inherits the host's; `light`/`dark` pin it                      |
+| `band`       | `160`                                | `banded` only: how far down the page it reaches, in vh                 |
+| `mountNonce` | `0`                                  | change it to replay the entrance                                       |
 
 `attach="inline"` fills the nearest positioned ancestor instead of the
 viewport — that is the one to use inside a card or a hero band.

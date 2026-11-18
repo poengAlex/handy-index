@@ -12,6 +12,10 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "닫기",
   more: "더보기",
+  // the small line on a full-page error, before the page's address
+  errorCode: "오류 {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, 완료",
   copy: "복사",
   copyKey: "connection key 복사",
   dismiss: "닫기",

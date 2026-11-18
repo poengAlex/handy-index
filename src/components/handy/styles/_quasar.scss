@@ -330,6 +330,43 @@ input[type="number"] {
   box-shadow: var(--shadow-lg);
 }
 
+// Menu items (design.md 6.5, Menu): 44px tall with a mouse or a finger,
+// Quasar's dense 32px included. A 20px icon (the avatar section) in the
+// secondary grey, 12px before the label; at the end a shortcut in the
+// tertiary grey, or a chevron. HMenuItem draws all of that itself, with a
+// check for a choice and red for a destructive item; this gives a plain
+// q-item in a q-menu (a select's options too) the same line. A list row
+// (HListRow) is not a menu item and keeps its 52px.
+.q-menu > .q-list {
+  padding-block: var(--space-xs);
+}
+
+.q-menu .q-item:not(.h-list-row, .h-menu-item) {
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  font-size: var(--text-body-compact-size);
+  line-height: 1.25;
+
+  > .q-item__section--avatar {
+    min-width: 0;
+    padding-right: 12px;
+    color: var(--color-text-secondary);
+
+    > .q-icon {
+      font-size: 20px;
+    }
+  }
+
+  > .q-item__section--main ~ .q-item__section--side {
+    color: var(--color-text-tertiary);
+    font-size: var(--text-body-sm-size);
+
+    > .q-icon {
+      font-size: 20px;
+    }
+  }
+}
+
 // Helper text under a field (design.md 6.4): caption size, tertiary ink.
 // Quasar's dense field drops it to 11px, under the type scale's floor. An
 // error keeps Quasar's error colour.

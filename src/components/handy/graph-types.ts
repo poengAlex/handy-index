@@ -14,8 +14,8 @@ export interface GraphSeries {
   /** Shown in hover readouts and in the legend the page builds. */
   label?: string;
   /** CSS color. Omit to take the next slot of the Handy chart ramp
-   * (hero Brand Blue → Dark Charcoal → Slate Gray → Divider Gray, and the
-   * white-opacity ladder on dark). */
+   * (Brand Blue, Connected Purple, Slate Gray, Divider Gray; lighter tints
+   * and white opacity on dark). */
   color?: string;
   visible?: boolean;
   /** Sorted ascending on x, unique x. Treated as an immutable snapshot —
@@ -31,7 +31,8 @@ export interface GraphRegion {
   id: string;
   from: number;
   to: number;
-  color: string;
+  /** CSS color. Omit for the theme's `region` colour, Connected Purple. */
+  color?: string;
   label?: string;
   /** Draw this one emphasized — stronger fill plus solid edge rules, so the
    * region the host considers current stands out (and a zero-length one is
@@ -74,6 +75,8 @@ export interface GraphTheme {
   cursor: string;
   /** Selected-point ring — a focus state, so it wears the focus token. */
   selection: string;
+  /** A region with no colour of its own (--color-accent). */
+  region: string;
   /** Default series ramp, in emphasis order (design.md 6.7). */
   series: [string, string, string, string];
 }

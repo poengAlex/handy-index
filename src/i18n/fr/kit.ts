@@ -12,6 +12,10 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "Fermer",
   more: "Plus",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Erreur {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, terminé",
   copy: "Copier",
   copyKey: "Copier la connection key",
   dismiss: "Masquer",

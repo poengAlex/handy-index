@@ -3,6 +3,10 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "Lukk",
   more: "Mer",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Feil {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, ferdig",
   copy: "Kopier",
   copyKey: "Kopier connection key",
   dismiss: "Skjul",

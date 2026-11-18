@@ -5,7 +5,8 @@ import type enUS from "../en-US/errors";
 const errors: typeof enUS = {
   notFound: {
     title: "ここには何もありません",
-    body: "そのリンクに一致するものは、インデックスにありません。"
+    body: "そのリンクに一致するものは、インデックスにありません。",
+    goBack: "前に戻る"
   }
 };
 

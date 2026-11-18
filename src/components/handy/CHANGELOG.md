@@ -15,6 +15,111 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — Skeletons, HMenuItem and menu items at 44px
+
+Two rulings of 2026-11-18 (design.md 6.5 Menu, 6.6 Skeletons), built.
+
+`HSkeleton` is one skeleton shape with the shimmer: `shape="line"` (as tall
+as the line of text it stands in for, a bar in its middle), `"block"` (a
+height or a `ratio`) or `"circle"`. The fill is the surface's chip fill, and
+the shimmer holds still under reduced motion. `HSkeletonRow` is an `HListRow`
+with bars (`icon`, `caption`, `labelWidth`, `captionWidth`), as tall as the
+row that replaces it: 65px with a caption, 52px without. `HInfoCard` takes
+`loading: true` on an item: the label shows, with a shimmering bar for the
+value instead of the dash. `HListRow` has a `#caption` slot.
+
+`HMenuItem` is one item of a `q-menu`: 44px, a 20px icon 12px before the
+label, a `shortcut` or a chevron (`more`) at the end, `choice` + `selected`
+for a check in the icon's place, `danger` in red, `disable` at 50%. The kit's
+menu skin now gives a plain `q-item` in any `q-menu` (a select's options too)
+the same line: 44px tall, also when `dense`, a 20px avatar icon in the
+secondary grey 12px before the label, and the side section in the tertiary
+grey. A `q-list` straight in a `q-menu` gets 8px above and below. `HListRow`
+in a menu is left at its 52px.
+
+Consumer action: open every `q-menu` in the app and look at its items: they are now 44px tall (a `dense` one was 32px), with 16px on each side and 16px text, so a long menu is taller and may need to scroll. Replace hand-built items (`q-item` with an avatar icon, a side shortcut, a hand-coloured delete, a check of their own) with `HMenuItem` (`icon`, `shortcut`, `more`, `choice` + `selected`, `danger`, `disable`), keeping the `v-close-popup` on each; drop icon sizes of 18px set on menu icons, and replace an `HListRow` used as a menu item with `HMenuItem`.
+Consumer action: replace hand-built loading placeholders for lists, tiles and cards of values (still grey bars, Quasar's `q-skeleton`, a copied shimmer, a dash for a value not read yet) with `HSkeletonRow`, `HSkeleton` and `HInfoCard`'s `loading: true`; keep the spinner where the layout isn't known, and keep the dash only for a value that isn't available.
+
+## unreleased — HSteps, HErrorPage and HPageHeader
+
+Three new components, built to the design.md rulings of 2026-11-18.
+`HSteps` (6.8, Steps) shows where you are in a setup of up to five steps:
+numbered 32px circles joined by a line, each step's name under it, done in
+the success colour with a check, the current step Brand Blue, the rest grey
+(onboardingv4's numbered circles, option C on `/test/stepper`).
+`HErrorPage` (7.4) is the full-page 404 or 500: the brand mark, a heading,
+one line, "Error 404 · " and the address in small grey type, then the likely
+fix and the other way out (C+ on `/test/error-page`). `HPageHeader` (6.8,
+7.1) heads a page on a wide screen: its title, an optional lead, and its
+actions as labelled buttons on the right (D on `/test/page-header`); below
+600px it keeps only the lead, and the title and actions belong in
+`HPageBar`. `HPageBar` itself is unchanged. Two new kit labels: `stepDone`
+("{label}, done") and `errorCode` ("Error {value}").
+
+Consumer action: an app that translates the kit's labels adds `stepDone` ("{label}, done") and `errorCode` ("Error {value}") to its translations, keeping `{label}` and `{value}` as they are; without them they read in English.
+Consumer action: an app with its own 404 or 500 page (handy-index's NotFound, onboardingv4's `[...path].vue`, scripter4's stock Quasar page) may swap it for `HErrorPage`, with the words from the README's example; an app with its own numbered setup steps (onboardingv4's q-stepper with `StepNumber`) may swap them for `HSteps`; an app that heads its pages with its own title and lead on a wide screen may use `HPageHeader`. None of this is required.
+
+## unreleased — HGraph's ramp is blue, purple, grey; small charts draw three level lines
+
+`HGraph` follows the design.md 6.7 rulings of 2026-11-18. The series ramp is
+Brand Blue, then Connected Purple (`#c86ee8` on dark), then Slate Gray (white
+at 55% on dark), then Divider Gray (white at 30%). It was Brand Blue, Dark
+Charcoal, Slate Gray, Divider Gray. The token names stay
+`--color-chart-hero`, `-2`, `-3`, `-4`; the kit still defines none, so the new
+ramp is the fallback in `graph-theme.ts`. A chart under 200px tall now draws
+level lines at 0, 50 and 100 instead of five; 200px and taller keeps 0, 25,
+50, 75 and 100 (`SMALL_GRAPH_HEIGHT` and `levelSplits()`, exported). A
+region's `color` is optional: without one it is Connected Purple
+(`--color-accent`, the new `GraphTheme.region`), at 14% and 30% as before.
+The selection ring and the time axis (m:ss, or `x-mode="ms"`) are unchanged
+and already match the spec. The vanilla `<h-graph>` does the same.
+
+Consumer action: find every `HGraph` whose series leave out `color` and rely on the second, third or fourth ramp slot (or read `resolveGraphTheme().series[1]` for a legend or a matching colour): slot two is now Connected Purple, not Dark Charcoal, and slot three on dark is white at 55%, not 85%. Where purple there would read as "connected", give the series its own colour; update any legend text that names the old colours. (scripter4 gives every series its own colour, so its charts don't change.)
+Consumer action: check each `HGraph` under 200px tall that leaves out `ySplits` (scripter4: the pattern editor's 120px preview strip): it now draws level lines at 0, 50 and 100 instead of five. Pass `:y-splits` only if that chart truly needs all five.
+Consumer action: an app that gives its regions colours of its own (scripter4's bookmarks, capture and quick-reference spans) keeps them; to use the default, leave out `color`. An app that hard-codes `#a121ce` on its regions may drop it.
+Consumer action: an app that writes its own x labels with `format-x` must not write a clock with milliseconds (`0:12.250`); use the default m:ss, or milliseconds (`x-mode="ms"`, or a format like scripter4's pattern editor's `123 ms`).
+
+## unreleased — Chips are 40px tall, and a bare HandyBackground is a page's background
+
+`HChip` is at least 40px tall (it was 39px), the least touch target on a
+touch screen (design.md 8.7), for apps that wrap a chip in a button as a
+filter. `HandyBackground` without a `scene` or a `config` is now a page's
+background as design.md 6.11 has it: the Aurora look (`erin`), no entrance,
+staying put and still. Before, it was the `handy` scene with its own motion,
+entrance and parallax. A named scene still brings its own. design.md 6.11 is
+ratified, so the background has a showcase use.
+
+Consumer action: if the app renders `<HandyBackground />` without a `scene` and wanted the old moving `handy` look, pass `scene="handy"`; an app with a background setting passes `scene`, `attach` and `motion` from it every time (design.md 6.11 lists the choices).
+Consumer action: check a row of chips that relied on 39px, such as a toolbar sized to it.
+
+## unreleased — A row's icon is centred on all its text again
+
+`HListRow` (so `HToggleRow`, `HRadioRow`, `HFileRow` and every `HList`) and
+`HNavCard` centre their icon on all the text, label and caption together, as
+they did before the compact rows: with a caption that wraps, the icon sits in
+the middle of the lines rather than beside the label and the caption's first
+line. The compact spacing stays (12px above and below, the caption right
+under the label). The owner's pick: B with F's spacing on brand-ux
+`/test/row-icon-align`.
+
+Consumer action: look for a probe or test that checks where a row's or a nav card's icon sits; it is now in the middle of the row's text, not 8.4px (rows) or 2px (nav cards) below the top of it.
+
+## unreleased — Rows and nav cards are more compact, their icon beside the label
+
+`HListRow` (so `HToggleRow`, `HRadioRow`, `HFileRow` and every `HList`) and
+`HNavCard` have 12px above and below the text instead of 16px (new token
+`--row-pad-y`), and a row's caption sits right under its label without
+q-item's 4px. A row with a one-line caption is 65px instead of 77px, a nav
+card 68px instead of 76px; a row without a caption keeps its 52px least
+height. The row's own icon (the `icon` prop, with a caption) and the nav
+card's chip are centred on the label and the caption's first line and stay
+there when the caption wraps, instead of sliding down beside the caption.
+Without a caption, and for a `#leading` slot (a radio, a thumbnail), they stay
+centred as before. On a phone `HToggleRow`'s switch follows the new padding.
+The owner's pick: C with F's spacing on brand-ux `/test/row-icon-align`.
+
+Consumer action: look for anything sized to the old row heights (a skeleton or placeholder for a 77px row or a 76px nav card, a probe or test that checks a row's height or its icon's position) and update it: a row with a one-line caption is now 65px, a nav card 68px.
+
 ## unreleased — HModeBadge's pill is centred
 
 The full-size `HModeBadge` had 6px of padding before the icon and 16px after

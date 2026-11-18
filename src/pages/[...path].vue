@@ -1,29 +1,31 @@
 <template>
   <div class="not-found">
-    <HEmptyState
-      icon="explore_off"
+    <HErrorPage
+      :code="404"
       :title="$t('errors.notFound.title')"
       :body="$t('errors.notFound.body')"
-      :action-label="$t('common.action.backToHome')"
-      @action="router.push('/')"
+      :primary-label="$t('common.action.backToHome')"
+      primary-to="/"
+      :secondary-label="$t('errors.notFound.goBack')"
+      @secondary="router.back()"
     />
   </div>
 </template>
 
 <script setup lang="ts">
+// The kit's full-page error (design.md 7.4): the mark, a heading, one line,
+// "Error 404" with the address, then Back to home and Go back.
 import { useRouter } from "vue-router";
-import { HEmptyState } from "@/components/handy";
+import { HErrorPage } from "@/components/handy";
 
 const router = useRouter();
 </script>
 
 <style scoped lang="scss">
 .not-found {
-  min-height: 100vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-bg-page);
-  padding: var(--space-md);
 }
 </style>

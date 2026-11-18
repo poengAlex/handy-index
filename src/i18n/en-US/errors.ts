@@ -3,6 +3,7 @@
 export default {
   notFound: {
     title: "Nothing here",
-    body: "That link doesn't match anything in the index."
+    body: "That link doesn't match anything in the index.",
+    goBack: "Go back"
   }
 };

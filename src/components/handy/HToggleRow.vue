@@ -5,6 +5,7 @@
     :icon="icon"
     :clickable="!disable"
     class="h-toggle-row"
+    :class="{ 'h-toggle-row--captioned': !!caption }"
     @click="emit('update:modelValue', !modelValue)"
   >
     <template v-if="$slots.leading" #leading>
@@ -82,7 +83,9 @@ const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 @media (max-width: 599.98px) {
   .h-toggle-row > :deep(.h-list-row__trailing) {
     position: absolute;
-    top: var(--space-xs);
+    // the 40px switch centred on the label's 24px line, which starts after
+    // the row's top padding
+    top: calc(var(--row-pad-y) - 8px);
     right: 12px;
     padding-left: 0;
   }
@@ -91,7 +94,11 @@ const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
     padding-right: 56px;
   }
 
-  .h-toggle-row > :deep(.h-list-row__leading) {
+  // with a caption under the switch's line, the leading part keeps to the
+  // top, beside the switch; without one the row is held at its 52px least
+  // height and the label is centred in it, so the leading part stays
+  // centred too
+  .h-toggle-row--captioned > :deep(.h-list-row__leading) {
     align-self: flex-start;
   }
 }
