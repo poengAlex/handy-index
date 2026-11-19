@@ -6,11 +6,11 @@
     "repo": "poengAlex/handy-playground",
     "dir": "projects/brand-ux",
     "ref": "main",
-    "commit": "ace7bcd79e6d73d8ef181381fc27d117cd9b43bc"
+    "commit": "1fe8dcdf53ea49fbb8787ab730dfc9b6c710b73e"
   },
-  "pulledAt": "2026-11-18T15:48:21.982Z",
+  "pulledAt": "2026-11-19T10:12:46.204Z",
   "files": {
-    "CHANGELOG.md": "738ea38b1f9674c7427b714f044d4699f93aec4b067bbd2e16d6e5b0b0146ff2",
+    "CHANGELOG.md": "d9b9b7b42386afcd8273414589bb4556fc186c2e1ddea4706bcd415745a6fdae",
     "HActionDock.vue": "3c11ff4d97eafaec0c157a0e832ca6bc7c66d49f8cb2349783baa8eaeeaf1a17",
     "HBtn.vue": "66cb18b7084a85fc39c3a5df0d09a8df9657e08704991fb07b7db04eb64bd002",
     "HBtnGroup.vue": "74f45f3dede4b3dc411094d9b77ee214ca9995729d25ce27342ae50a70fd5f80",
@@ -36,7 +36,7 @@
     "HInfoCard.vue": "6b207e019060a54a4f7b75b1b1588f430539db4aa9734d68fd36b760e7b5ef21",
     "HInlineDots.vue": "31bc1b03f1b39411d8e6a849bf69d1ec9ec009dfadf010d275d6243cad45868c",
     "HLabeledSlider.vue": "2a8e21a2e4e7af8c16170380656d174fa838e6464387c7639398c59e1be2f4f8",
-    "HList.vue": "05fa0125dce0e45180c54a00d13c4dd03a95e553809d86be5d289d61fd09168f",
+    "HList.vue": "36be8bb5f26e792799a497e97c266e4a250cf2d3e86fd78c72f3b25950642139",
     "HListRow.vue": "b3d193aba1ce93c2aae7ee5f78f4dab3218992f56c093797a5d86c0afd45e993",
     "HLogo.vue": "8dcbc38ce16f3348017f251452267ec40819889646c2f4039c01987d171ce97e",
     "HMediaTile.vue": "b2485f74c0a564bb54936dfa6fca8fc9c9eb2edbed76faabb24dda7493e7731b",

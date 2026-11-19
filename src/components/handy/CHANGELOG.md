@@ -15,6 +15,19 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — HList hint: toggle rows in a card with a heading
+
+A ruling of 2026-11-19 (design.md 6.5, v4.24). `HList` takes `hint`, one line
+in small grey type under its `title`, 8px under the heading and 8px above the
+first row. A titled list is the card: the heading, its line and the rows share
+the 24px inset, so the hairlines line up with the text, a row's hover tint
+reaches the card's sides, and the last row meets the card's bottom edge. One
+or two toggles are better each their own card (`HList separated`), with what a
+heading would say in the label and caption; three or more related ones go in
+one titled list.
+
+Consumer action: find every `HList` inside a section card or a card of the app's own (`HSectionCard`, an `o-card`, an `HInfoCard`) whose rows are pulled flush with `padding-left: 0` / `padding-right: 0`, and make the list the card instead: move the card's title and one-line hint to `HList`'s `title` and `hint`, drop the outer card and the padding override. If the card holds one or two toggles and nothing else, prefer `HList separated` with one `HToggleRow` per setting, putting the heading's words in the label and the hint in the caption. Leave cards that mix a list with sliders or buttons as they are and note them for the owner.
+
 ## unreleased — Skeletons, HMenuItem and menu items at 44px
 
 Two rulings of 2026-11-18 (design.md 6.5 Menu, 6.6 Skeletons), built.

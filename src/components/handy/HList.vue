@@ -1,6 +1,12 @@
 <template>
-  <q-list :class="['h-list', { 'h-list--separated': separated }]">
+  <q-list
+    :class="[
+      'h-list',
+      { 'h-list--separated': separated, 'h-list--hinted': !!hint }
+    ]"
+  >
     <div v-if="title" class="text-h5 h-list__title">{{ title }}</div>
+    <p v-if="hint" class="text-body-sm h-list__hint">{{ hint }}</p>
     <slot />
   </q-list>
 </template>
@@ -9,10 +15,22 @@
 // The grouped-list card (Cards → Card rules, row-list form). Default: one
 // card, rows hairline-divided. `separated`: each row on its own card with a
 // gap. Holds HListRow children. Title follows the same h5 rule as InfoCard.
-withDefaults(defineProps<{ title?: string; separated?: boolean }>(), {
-  title: "",
-  separated: false
-});
+//
+// A titled list IS the card (design.md 6.5): the heading and its one-line
+// `hint` sit inside it at the rows' 24px inset, so the hairlines line up with
+// the text and a row's hover tint reaches the card's sides. Don't put an
+// HList inside a section card and pull its rows flush: the hairlines then
+// start 24px in from the text, and the list's own corners round the first
+// row's tint. The last row meets the card's bottom edge, so its tint takes
+// the card's corners there.
+withDefaults(
+  defineProps<{ title?: string; hint?: string; separated?: boolean }>(),
+  {
+    title: "",
+    hint: "",
+    separated: false
+  }
+);
 </script>
 
 <style scoped lang="scss">
@@ -28,6 +46,22 @@ withDefaults(defineProps<{ title?: string; separated?: boolean }>(), {
 .h-list__title {
   padding: var(--card-inset) var(--card-inset) var(--space-sm);
   color: var(--color-text-primary);
+}
+
+// the heading's line: 8px under the heading, 8px above the first row
+.h-list--hinted .h-list__title {
+  padding-bottom: var(--space-xs);
+}
+
+.h-list__hint {
+  margin: 0;
+  padding: 0 var(--card-inset) var(--space-xs);
+  color: var(--color-text-secondary);
+}
+
+// a hint without a title still starts at the card's inset
+.h-list__hint:first-child {
+  padding-top: var(--card-inset);
 }
 
 // inset hairline between adjacent rows — aligned to the 24px content margin,
