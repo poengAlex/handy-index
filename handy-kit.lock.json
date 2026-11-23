@@ -6,11 +6,11 @@
     "repo": "poengAlex/handy-playground",
     "dir": "projects/brand-ux",
     "ref": "main",
-    "commit": "738f0eb9ddbeb0ed6095f3607a5d0086bdf2d3ce"
+    "commit": "a6ee0cef440adaa2b3f0ee3fdb5030d32118db9a"
   },
-  "pulledAt": "2026-11-23T09:57:31.548Z",
+  "pulledAt": "2026-11-23T10:24:22.266Z",
   "files": {
-    "CHANGELOG.md": "6067c39a29529d324d498bace490cdee01f015ddc087e486c5de0bf7908e4937",
+    "CHANGELOG.md": "cefe7eb0f5a9f736a6c412666ac94c7a714590ee5c958c0f2b41c30603a4778c",
     "HActionDock.vue": "3c11ff4d97eafaec0c157a0e832ca6bc7c66d49f8cb2349783baa8eaeeaf1a17",
     "HBtn.vue": "66cb18b7084a85fc39c3a5df0d09a8df9657e08704991fb07b7db04eb64bd002",
     "HBtnGroup.vue": "74f45f3dede4b3dc411094d9b77ee214ca9995729d25ce27342ae50a70fd5f80",
@@ -39,7 +39,7 @@
     "HList.vue": "b5b2ef8943763b440c71d037e8696095f5fd3ceaec119b9d53da815c1b6fc048",
     "HListRow.vue": "b3d193aba1ce93c2aae7ee5f78f4dab3218992f56c093797a5d86c0afd45e993",
     "HLogo.vue": "8dcbc38ce16f3348017f251452267ec40819889646c2f4039c01987d171ce97e",
-    "HMediaTile.vue": "b2485f74c0a564bb54936dfa6fca8fc9c9eb2edbed76faabb24dda7493e7731b",
+    "HMediaTile.vue": "cfe547a44eb231a6aa6dd558b3d7a0331105c39691e9df719e791b2225afd1ad",
     "HMenuItem.vue": "05ce64caef38af2c39227d07013a83d8a6331e4b1b29c068a52d26bb27f6e465",
     "HModal.vue": "7e0e88e968f8e6e69b7a38c50edd24ca5018a3ac9e8abc369b11a5a3757733aa",
     "HModeBadge.vue": "5f1c4c59dce02f9e26a357a865394f0fb0025b66447ff1eab8b59983cf8a2ceb",
@@ -65,7 +65,7 @@
     "HThemeToggle.vue": "520962dcabfc452d01103bf7d3da9377110368dfd3f8c0e5ace7d53024572ba5",
     "HToggleRow.vue": "fb6ee77e15ac1f46ecb33f438d73e2c1983e86011a62985c3cd1129b9099bfe5",
     "HandyLoader.vue": "6e011fa5cdad3ec97da566a1ba37cfa9be424387f134dcfe866c6e57a0a5d502",
-    "README.md": "93c18ba855be17d7fbc1bbc236cde2d0d6537c9e481b4afca862d46cae64c4ba",
+    "README.md": "699ac337d4e3bab68f6c50ec6801421bc9c93866a232e955b18825d42e8febc1",
     "background/GrainOverlay.vue": "d098295d535d110a1175dd4617b8165b6eb0032e9ace18502c52e6026c79e4a5",
     "background/HandyBackground.vue": "a3eef85c22d42fec621c95b61b03b52add10127a18f7abb4bec6379e098fb23a",
     "background/LensField.vue": "7e3736cc97b605f78054d3bd647874da202be4d7baaa169bcb43f2905de77592",

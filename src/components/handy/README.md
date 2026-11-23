@@ -2873,20 +2873,26 @@ cut in the middle, and one line under it. The tile is one `<button>`.
 </style>
 ```
 
-| Prop         | Type       | Default   | Notes                                                             |
-| ------------ | ---------- | --------- | ----------------------------------------------------------------- |
-| `name`       | `string`   | required  | Also decides the icon that stands in for a missing poster         |
-| `poster`     | `string`   | `""`      | A picture URL. The box keeps its shape without one                |
-| `durationMs` | `number`   | `0`       | Shown on the poster's corner; nothing at 0                        |
-| `caption`    | `string`   | `""`      | The one line under the name                                       |
-| `kind`       | `FileKind` | from name | Overrides the name                                                |
-| `disable`    | `boolean`  | `false`   | Dims the tile and stops its click; `#corner` still works (Remove) |
+| Prop         | Type       | Default   | Notes                                                                   |
+| ------------ | ---------- | --------- | ----------------------------------------------------------------------- |
+| `name`       | `string`   | required  | Also decides the icon that stands in for a missing poster               |
+| `poster`     | `string`   | `""`      | A picture URL. The box keeps its shape without one                      |
+| `durationMs` | `number`   | `0`       | Shown on the poster's corner; nothing at 0                              |
+| `caption`    | `string`   | `""`      | The one line under the name                                             |
+| `kind`       | `FileKind` | from name | Overrides the name                                                      |
+| `disable`    | `boolean`  | `false`   | Dims the tile and stops its click; `#corner` still works (Remove)       |
+| `hovered`    | `boolean`  | `false`   | Keeps the hover card up, for a host whose own buttons sit over the tile |
 
 Event: `click`. Slot: `#corner`, over the poster's top right, beside the
 button rather than inside it, so a menu there is a button of its own. The
 page reads the length and draws the poster (a frame a little way in, drawn to
-a canvas); `/showcase/files` has a worked example. The hover is a lift on
-light and a hairline on dark, as on a card that goes somewhere.
+a canvas); `/showcase/files` has a worked example.
+
+It lifts as one card on hover: a card fades in behind the picture, the name
+and the caption together, with a shadow on light and a hairline on dark, as on
+a card that goes somewhere. It reaches 8px past the tile on every side, so
+nothing moves. In a grid with a gap under 16px, set
+`--h-media-tile-hover-pad` to half the gap, on the grid or on the tiles.
 
 ### HFileName
 

@@ -15,6 +15,20 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — HMediaTile lifts as one card on hover
+
+The hover lift covered the picture alone, so the name and the caption under
+it looked left out, and on dark the hairline switched on and off. Now a card
+fades in behind the picture, the name and the caption together (180ms, as
+design.md's hover timing says), reaching `--space-xs` past their edges so
+nothing moves: the card fill and `--shadow-md` on light, the elevated fill
+and a hairline on dark. Two new knobs: the `hovered` prop keeps it lifted
+for a host that lays its own buttons over the tile, and
+`--h-media-tile-hover-pad` sets how far the card reaches (half the gap, for
+a grid tighter than 16px).
+
+Consumer action: if the app lays its own buttons or overlays over an `HMediaTile`, pass `:hovered` while the pointer is anywhere on the tile, so the card doesn't flicker as it crosses them. In a grid with a gap under 16px, set `--h-media-tile-hover-pad` to half the gap, on the grid or on the tiles. If the app styled `.h-media-tile__poster`'s hover shadow or outline itself, drop that.
+
 ## unreleased — HList with a title: room under the last row
 
 A ruling of 2026-11-20 (design.md 6.5, v4.26, S on /test/toggle-rows). An
