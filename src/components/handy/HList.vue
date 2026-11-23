@@ -2,7 +2,11 @@
   <q-list
     :class="[
       'h-list',
-      { 'h-list--separated': separated, 'h-list--hinted': !!hint }
+      {
+        'h-list--separated': separated,
+        'h-list--titled': !!(title || hint),
+        'h-list--hinted': !!hint
+      }
     ]"
   >
     <div v-if="title" class="text-h5 h-list__title">{{ title }}</div>
@@ -21,8 +25,9 @@
 // the text and a row's hover tint reaches the card's sides. Don't put an
 // HList inside a section card and pull its rows flush: the hairlines then
 // start 24px in from the text, and the list's own corners round the first
-// row's tint. The last row meets the card's bottom edge, so its tint takes
-// the card's corners there.
+// row's tint. The last row takes 24px under its text, as far from the card's
+// bottom as the heading is from its top, and still meets the card's bottom
+// edge, so its tint takes the card's corners there (S, 2026-11-20).
 withDefaults(
   defineProps<{ title?: string; hint?: string; separated?: boolean }>(),
   {
@@ -62,6 +67,14 @@ withDefaults(
 // a hint without a title still starts at the card's inset
 .h-list__hint:first-child {
   padding-top: var(--card-inset);
+}
+
+// a titled list: the last row's text sits 24px from the card's bottom, like
+// the heading from its top. The row takes the room itself, so its hover tint
+// still reaches the edge. Only a row directly in the list: where an app wraps
+// each row, every one of them is a last child.
+.h-list--titled:not(.h-list--separated) > :deep(.h-list-row:last-child) {
+  padding-bottom: var(--card-inset);
 }
 
 // inset hairline between adjacent rows — aligned to the 24px content margin,

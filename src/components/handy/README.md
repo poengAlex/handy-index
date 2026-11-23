@@ -673,6 +673,11 @@ the bottom). A 20px symbol sits inside the track at the fill's origin.
 | `height`     | `string`  | `"220px"` | Track length when vertical                               |
 | `disable`    | `boolean` | `false`   | The whole control, symbol included, at 50%               |
 
+Events, the same as HLabeledSlider's single track: `update:modelValue` on
+every move, `change` (the commit, on release and per keyboard step) and `pan`
+(`"start"` and `"end"` around a drag). A wrapper that sends to a device can
+treat both sliders alike.
+
 - **Icon colour follows what is behind it.** It stays white while the fill
   still covers the glyph's midpoint (34px from the origin, measured with a
   `ResizeObserver`), then drops to the secondary ink on the bare track. This

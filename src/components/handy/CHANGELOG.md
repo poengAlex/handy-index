@@ -15,6 +15,28 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — HList with a title: room under the last row
+
+A ruling of 2026-11-20 (design.md 6.5, v4.26, S on /test/toggle-rows). An
+`HList` with a `title` or a `hint` gives its last row 24px under its text
+instead of 12px, so the text sits as far from the card's bottom as the
+heading does from its top. The row takes the room itself, so its hover tint
+still reaches the card's bottom edge and corners. Untitled and separated
+lists are unchanged.
+
+Consumer action: look for titled `HList`s whose last row the app pads or margins at the bottom itself, or cards that add bottom padding under a titled list, and drop that, since the kit now adds it.
+
+## unreleased — HFatSlider emits change and pan, like HLabeledSlider
+
+`HFatSlider` now emits `change` (the commit, on release and per keyboard
+step) and `pan` (`"start"` / `"end"` around a drag) besides
+`update:modelValue`, the same events as `HLabeledSlider`'s single track. A
+wrapper that sends to a device (debounce during the drag, commit on release)
+can now drive both sliders with the same handlers instead of guessing the
+drag from pointer events. Nothing changes for an app that only uses `v-model`.
+
+Consumer action: if the app wraps `HFatSlider` and detects its drag with its own pointerdown/pointerup listeners, listen to `@pan` and `@change` instead, as it does for `HLabeledSlider`.
+
 ## unreleased — HList hint: toggle rows in a card with a heading
 
 A ruling of 2026-11-19 (design.md 6.5, v4.24). `HList` takes `hint`, one line

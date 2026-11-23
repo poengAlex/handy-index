@@ -22,6 +22,8 @@
       class="h-fat__slider"
       :aria-label="label"
       @update:model-value="onInput"
+      @change="onChange"
+      @pan="phase => emit('pan', phase)"
     />
     <q-icon
       v-if="currentIcon"
@@ -74,7 +76,17 @@ const props = withDefaults(
   }
 );
 
-const emit = defineEmits<{ "update:modelValue": [value: number] }>();
+// The same three events as HLabeledSlider's single track, so a wrapper that
+// talks to a device (debounce while dragging, commit on release) treats both
+// sliders alike: `pan` brackets a drag, `change` is the commit, on release
+// and per keyboard step.
+const emit = defineEmits<{
+  "update:modelValue": [value: number];
+  /** the track's commit: on release, and per keyboard step */
+  change: [value: number];
+  /** a drag starting and ending */
+  pan: [phase: "start" | "end"];
+}>();
 
 const currentIcon = computed(() =>
   props.modelValue === props.min && props.iconOff ? props.iconOff : props.icon
@@ -82,6 +94,10 @@ const currentIcon = computed(() =>
 
 function onInput(value: number | null) {
   emit("update:modelValue", value ?? props.min);
+}
+
+function onChange(value: number | null) {
+  emit("change", value ?? props.min);
 }
 
 // Icon coverage — the fill edge vs the icon's position. The icon spans
