@@ -15,6 +15,18 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — Links and pictures no longer drag
+
+The browser let every link and picture be dragged, with its address and a "+"
+by the pointer, so a button or a tile with a link looked draggable. The kit
+now stops those drags: `installHandyKit` installs `installLinkDragGuard`
+(`link-drag.ts`), so an app has nothing to switch on. Anything with
+`draggable="true"` still drags, and a drag that begins on a link or a picture
+inside it now moves the whole thing (in Chromium and Safari; Firefox has no
+`-webkit-user-drag`). Dropping files in is unchanged.
+
+Consumer action: if the app needs a link or a picture to be dragged out, set `draggable="true"` on it. If the app already stops link or picture drags itself (`draggable="false"`, `-webkit-user-drag: none`, a `dragstart` handler for it), drop that.
+
 ## unreleased — HMediaTile lifts as one card on hover
 
 The hover lift covered the picture alone, so the name and the caption under

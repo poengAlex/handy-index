@@ -5,7 +5,6 @@
     fit="cover"
     no-spinner
     loading="lazy"
-    :draggable="false"
     class="media-image"
     @error="onError"
   >

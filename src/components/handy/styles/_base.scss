@@ -53,6 +53,12 @@ a {
   }
 }
 
+// Links and pictures don't drag (link-drag.ts). Inside something the app makes
+// draggable, a drag that begins on one of them moves that thing.
+[draggable="true"] :is(a, img):not([draggable="true"]) {
+  -webkit-user-drag: none;
+}
+
 // Visible focus ring on every interactive element [§11]
 :focus-visible {
   outline: 2px solid var(--color-stroke-focus);
