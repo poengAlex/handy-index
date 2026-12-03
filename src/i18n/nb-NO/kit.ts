@@ -13,10 +13,10 @@ const kit: typeof enUS = {
   readFullText: "Les hele teksten",
   loading: "Laster",
   recommended: "Anbefalt",
-  expert: "Avansert",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip:
-    "En funksjon i Pro-modus. Du ser den fordi Pro-modus er slått på i Innstillinger.",
+  caution: "Forsiktig",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "En funksjon i Expert-modus. Du ser den fordi Expert-modus er slått på i Innstillinger.",
   debugModeTip:
     "Et verktøy i utviklermodus, bare for teamet. Det er skjult for alle andre.",
 

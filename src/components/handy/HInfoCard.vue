@@ -10,7 +10,10 @@
     <dl class="h-info__list">
       <div v-for="(item, i) in items" :key="item.label" class="h-info__row">
         <dt>
-          <span class="text-body-sm">{{ item.label }}</span>
+          <span class="h-info__label">
+            <span class="text-body-sm">{{ item.label }}</span>
+            <HModeBadge v-if="item.mode" :mode="item.mode" compact />
+          </span>
           <span v-if="item.note" class="text-caption h-info__note">{{
             item.note
           }}</span>
@@ -57,10 +60,13 @@
 // only for a value that isn't available (design.md 6.6, Skeletons).
 // Booleans render as state pills, never raw true/false: on-and-good =
 // positive, on-and-bad (error flag) = negative, off = muted. Highlighted
-// values use the success text token. Slot above the list hosts gauges; the
-// "action" slot puts one icon-only control on the title row's right edge
+// values use the success text token. The mode field marks a row that is only there
+// because Expert or developer mode is on, with the compact mode badge after its
+// label, for a card where the other rows are everyone's. Slot above the list
+// hosts gauges; the "action" slot puts one icon-only control on the title row's right edge
 // (refresh and friends) — it never grows the row, so a card with an action
 // lines up with one without.
+import HModeBadge from "./HModeBadge.vue";
 import HSkeleton from "./HSkeleton.vue";
 import { kitLabel } from "./labels";
 
@@ -78,6 +84,8 @@ export interface InfoItem {
   falseLabel?: string;
   /** the true state is a problem (e.g. "Charger fault") */
   error?: boolean;
+  /** only there because a mode is on: the mode badge after the label */
+  mode?: "expert" | "debug";
   /** still being read: a shimmering bar in the value's place (design.md 6.6) */
   loading?: boolean;
 }
@@ -168,6 +176,12 @@ function boolTone(item: InfoItem): string {
     gap: var(--space-xs);
     text-align: right;
   }
+}
+
+.h-info__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
 }
 
 .h-info__note {

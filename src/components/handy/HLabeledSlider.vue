@@ -22,6 +22,7 @@
           :detail="helpDetail"
           :note="helpNote"
         />
+        <HModeBadge v-if="mode" class="h-lslider__mode" :mode="mode" compact />
       </span>
       <span class="text-body-compact h-lslider__value">
         <!-- out-of-flow room for a status affordance (spinner, badge) before
@@ -198,6 +199,10 @@
 // the value it had. `disable` blocks every human path (track, typing,
 // reset); the model can still be changed from outside.
 //
+// The mode prop marks a slider that is only there because Expert or
+// developer mode is on, with the compact mode badge after its label, as
+// HInfoCard's rows do.
+//
 // For wrappers that own a device round trip (smart sliders): the track's
 // `change` (commit on release / per keystroke) and `pan` (drag start/end)
 // are re-emitted, `disable` passes through, and the `value-prefix` slot
@@ -240,6 +245,7 @@ import {
 } from "vue";
 import HTabularNum from "./HTabularNum.vue";
 import HHelpTip from "./HHelpTip.vue";
+import HModeBadge from "./HModeBadge.vue";
 import { formatSliderValue } from "./slider-format";
 import { kitLabelFor } from "./labels";
 
@@ -291,6 +297,9 @@ const props = withDefaults(
      * click-to-type still means what it says.
      */
     formatValue?: ((value: number) => string) | undefined;
+    /** only there because Expert or developer mode is on: the compact mode
+     * badge after the label (and its ?) */
+    mode?: "expert" | "debug" | undefined;
     /** one or two sentences explaining the control; shows a ? by the label */
     help?: string;
     /** Second paragraph of the ? — for a knob whose meaning is a trade
@@ -911,6 +920,13 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 2px;
   min-width: 0;
+}
+
+// the badge is taller than the label's line: out of the line's height, so a
+// slider with one is exactly as tall as a slider without
+.h-lslider__mode {
+  margin-block: -4px;
+  margin-inline-start: var(--space-2xs);
 }
 
 .h-lslider__label-btn {

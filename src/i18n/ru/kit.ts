@@ -22,10 +22,10 @@ const kit: typeof enUS = {
   readFullText: "Читать текст полностью",
   loading: "Загрузка",
   recommended: "Рекомендуется",
-  expert: "Для опытных",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip:
-    "Функция режима Pro. Ты видишь её, потому что режим Pro включён в настройках.",
+  caution: "Осторожно",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "Функция режима Expert. Ты видишь её, потому что режим Expert включён в настройках.",
   debugModeTip:
     "Инструмент режима разработчика, только для команды. Остальным он не виден.",
 

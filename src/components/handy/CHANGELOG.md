@@ -15,6 +15,44 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — Pro mode is now Expert mode, and the Expert pill is now Caution
+
+The owner, 2026-12-02: Pro mode is called Expert mode. The mode badge's
+`mode="pro"` is now `mode="expert"` (still the default, still purple with
+`workspace_premium`), and its word is Expert, which stays English in every
+language like Debug. The kit label `proModeTip` is now `expertModeTip` ("An
+Expert mode feature. You see it because Expert mode is on in Settings.").
+`.text-pro-token` is now `.text-expert-token`. `HInfoCard` items and
+`HLabeledSlider` take `mode: "expert"`. So that two things aren't both called
+Expert, `HSectionCard`'s Expert pill is now the Caution pill: the prop
+`expert` is now `caution`, its class `.h-section-card__caution`, its kit label
+`caution` ("Caution"). No old names are kept.
+
+Consumer action: replace every `mode="pro"` / `mode: "pro"` with `mode="expert"` / `mode: "expert"` (HModeBadge, HInfoCard items, HLabeledSlider).
+Consumer action: replace `.text-pro-token` with `.text-expert-token`.
+Consumer action: if the app translates kit labels, rename `proModeTip` to `expertModeTip` and say Expert mode in every language (the word Expert stays English), and rename the label `expert` to `caution` with a translated "Caution".
+Consumer action: replace `HSectionCard`'s `expert` prop with `caution`.
+Consumer action: rename the app's own Pro mode to Expert mode: the switch's label, tooltips, help, docs, tests, and the setting itself (with a migration that reads the old saved value once).
+
+## unreleased — A labeled slider can wear the mode badge
+
+`HLabeledSlider` takes `mode` ("pro" or "debug"): the compact `HModeBadge`
+shows after the label and its ?. For a slider that is only there because a
+mode is on and has no card heading of its own to carry the badge. Without
+`mode` a slider is as it was, and one with it is the same height. The vanilla
+kit's `<h-labeled-slider>` takes `mode` from 1.16.0.
+
+Consumer action: if a card has a heading only to carry the Pro badge for the one slider in it, give the slider `mode="pro"` and drop the heading.
+
+## unreleased — An info card row can wear the mode badge
+
+`HInfoCard`'s items take `mode` ("pro" or "debug"): the compact `HModeBadge`
+shows after that row's label. For a card where only some rows are there
+because a mode is on; a card that is Pro as a whole keeps the badge in its
+`action` slot. Without `mode` a row is as it was.
+
+Consumer action: if a card marks its heading as Pro while only some of its rows are, give those rows `mode: "pro"` and take the badge off the heading.
+
 ## unreleased — Links and pictures no longer drag
 
 The browser let every link and picture be dragged, with its address and a "+"

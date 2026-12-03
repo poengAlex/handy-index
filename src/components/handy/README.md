@@ -314,7 +314,7 @@ graphics are `aria-hidden`.
 | [HFileBtn](#hfilebtn)                             | Inputs     | The file picker's button: files, or a folder where the browser can           | `HBtn`                      | `/showcase/files`            |
 | [HDropOverlay](#hdropoverlay-and-usefiledrop)     | Inputs     | The whole-window drop target, shown by `useFileDrop()`                       | `Teleport`                  | `/showcase/files`            |
 | [HInfoCard](#hinfocard)                           | Surfaces   | Key/value card with pills, badges, highlights, notes                         | —                           | `/showcase/data`             |
-| [HSectionCard](#hsectioncard)                     | Surfaces   | Titled card with hint, `?`, "Expert" marker and one action                   | `HHelpTip`                  | `/components`                |
+| [HSectionCard](#hsectioncard)                     | Surfaces   | Titled card with hint, `?`, "Caution" marker and one action                  | `HHelpTip`                  | `/components`                |
 | [HTextCard](#htextcard)                           | Surfaces   | Long-form copy, optionally height-capped with an expand-to-modal             | `q-scroll-area`, `HModal`   | `/components`                |
 | [HNavCard](#hnavcard)                             | Surfaces   | "Tap to go deeper" tile: icon chip, label, caption, chevron                  | —                           | `/showcase/navigation`       |
 | [HProductCard](#hproductcard)                     | Surfaces   | Product render, name, price, sale pill, rating                               | —                           | `/showcase/cards`            |
@@ -332,7 +332,7 @@ graphics are `aria-hidden`.
 | [HPlayhead](#hplayhead)                           | Data       | Slider-handle playhead for strips that stand for time                        | —                           | `/showcase/graphs`           |
 | [HFeedbackCard](#hfeedbackcard)                   | Feedback   | Inline alert / banner                                                        | `HBtn`                      | `/showcase/feedback`         |
 | [HStatusBadge](#hstatusbadge)                     | Feedback   | Tinted semantic pill                                                         | —                           | `/showcase/data`             |
-| [HModeBadge](#hmodebadge)                         | Feedback   | Marks what is only there because Pro or developer mode is on                 | —                           | `/showcase/pro-mode`         |
+| [HModeBadge](#hmodebadge)                         | Feedback   | Marks what is only there because Expert or developer mode is on              | —                           | `/showcase/expert-mode`      |
 | [HEmptyState](#hemptystate)                       | Feedback   | "Nothing here yet" block with an action                                      | `HBtn`                      | `/showcase/feedback`         |
 | [HErrorPage](#herrorpage)                         | Feedback   | A full-page 404 or 500: the mark, the message, the address, two ways on      | `HLogo`, `HBtn`             | `/showcase/feedback`         |
 | [HSuccessMark](#hsuccessmark)                     | Feedback   | The one completion animation                                                 | SVG                         | `/showcase/feedback`         |
@@ -735,6 +735,7 @@ tabular number on the right. It takes a number for a single slider or
 | `formatValue`                      | `(value: number) => string`              | —           | Display override for a single value ("2m 30s"). Model and typing stay in the real unit              |
 | `help` / `helpDetail` / `helpNote` | `string`                                 | `""`        | Renders an `HHelpTip` beside the label                                                              |
 | `disable`                          | `boolean`                                | `false`     |                                                                                                     |
+| `mode`                             | `"expert" \| "debug"`                    | —           | Only there because a mode is on: the compact `HModeBadge` after the label                           |
 
 | Event               | Payload               | When                                                               |
 | ------------------- | --------------------- | ------------------------------------------------------------------ |
@@ -1135,7 +1136,7 @@ legible were done differently on each one — or skipped.
   help="Every knob here changes what a turn sounds and feels like."
   help-detail="Lowering reverse power is the biggest lever for a quieter turn — at the cost of overtravel."
   help-note="Loud, knocking direction changes start here."
-  expert
+  caution
 >
   <template #action><HBtn size="sm" variant="tertiary" label="Reset" /></template>
   …content…
@@ -1150,7 +1151,7 @@ legible were done differently on each one — or skipped.
 | `helpTitle`  | `string`  | `""`    | Tooltip heading, defaulting to `title` |
 | `helpDetail` | `string`  | `""`    | The trade-off paragraph                |
 | `helpNote`   | `string`  | `""`    | The symptom that sends someone here    |
-| `expert`     | `boolean` | `false` | An "Expert" pill: a label, not a gate  |
+| `caution`    | `boolean` | `false` | A "Caution" pill: a label, not a gate  |
 
 - **`help` is what renders the `?`.** Omit it and the header is just a title.
   The affordance lives in the header on purpose: a card whose explanation is
@@ -1159,7 +1160,7 @@ legible were done differently on each one — or skipped.
   `help`/`helpDetail`/`helpNote` are the longer version behind the `?`, and map
   onto [HHelpTip](#hhelptip)'s three slots (what it is / the trade / the
   symptom that sends you here).
-- **`expert`** marks a card to leave alone without a reason to touch it. It is
+- **`caution`** marks a card to leave alone without a reason to touch it. It is
   a label, not a gate — hiding is the page's job.
 - **`#action`** takes one control on the title row's right edge; the `?` stays
   next to the title.
@@ -1170,7 +1171,7 @@ and the header and does not care what is inside. The card sets
 right gap.
 
 Its root class is `.h-section-card`, apart from the `.h-section` page band, so
-a rule written for page bands never lands on it. The Expert pill is sentence
+a rule written for page bands never lands on it. The Caution pill is sentence
 case and reads its kit label at render. The live reference is `/components`.
 
 ### HTextCard
@@ -1572,14 +1573,14 @@ no checkboxes).
 | `tooltip`                          | `string`  | `""`     | A one-line explanation on hover, for a single-line row                                             |
 | `help` / `helpDetail` / `helpNote` | `string`  | `""`     | Renders an `HHelpTip` beside the label                                                             |
 
-Event: `update:modelValue`. Slot: `#leading`, in place of the icon. The Pro
-mode switch uses it to show the Pro icon in the badge's purple (design.md
+Event: `update:modelValue`. Slot: `#leading`, in place of the icon. The Expert
+mode switch uses it to show the Expert icon in the badge's purple (design.md
 7.5):
 
 ```vue
-<HToggleRow v-model="proMode" label="Pro mode" caption="…">
+<HToggleRow v-model="expertMode" label="Expert mode" caption="…">
   <template #leading>
-    <q-icon name="workspace_premium" size="24px" class="text-pro-token" />
+    <q-icon name="workspace_premium" size="24px" class="text-expert-token" />
   </template>
 </HToggleRow>
 ```
@@ -2249,7 +2250,7 @@ island's text tiers, so it keeps its contrast there too.
 ### HModeBadge
 
 Marks something that is only there because a mode is on (design.md 7.5), so
-a person can tell what would go away if the switch went off. `mode="pro"` is
+a person can tell what would go away if the switch went off. `mode="expert"` is
 purple with the `workspace_premium` icon; `mode="debug"` is the warning text
 tier with `bug_report`. The full size is the icon and the word in a pill, for
 where there is room: a section heading on a wide screen, the settings section
@@ -2265,16 +2266,16 @@ a tooltip that says what the mark means and where the switch is.
 <HModeBadge mode="debug" compact />
 ```
 
-| Prop      | Type               | Default | Notes                                                               |
-| --------- | ------------------ | ------- | ------------------------------------------------------------------- |
-| `mode`    | `"pro" \| "debug"` | `"pro"` |                                                                     |
-| `compact` | `boolean`          | `false` | The icon alone (18px), no pill                                      |
-| `tooltip` | `string`           | `""`    | Replaces the kit's sentence, e.g. when the switch isn't in Settings |
+| Prop      | Type                  | Default    | Notes                                                               |
+| --------- | --------------------- | ---------- | ------------------------------------------------------------------- |
+| `mode`    | `"expert" \| "debug"` | `"expert"` |                                                                     |
+| `compact` | `boolean`             | `false`    | The icon alone (18px), no pill                                      |
+| `tooltip` | `string`              | `""`       | Replaces the kit's sentence, e.g. when the switch isn't in Settings |
 
-The words Pro and Debug are mode names and stay English in every language
-(design.md 10.2); the tooltip is a kit label (`proModeTip`, `debugModeTip`).
-`.text-pro-token` and `.text-debug-token` colour anything else in a mode's
-colour, such as the Pro mode switch's own icon.
+The words Expert and Debug are mode names and stay English in every language
+(design.md 10.2); the tooltip is a kit label (`expertModeTip`, `debugModeTip`).
+`.text-expert-token` and `.text-debug-token` colour anything else in a mode's
+colour, such as the Expert mode switch's own icon.
 
 ### HEmptyState
 
@@ -3182,7 +3183,7 @@ A host without one installs nothing and gets the English defaults. The
 resolver is deliberately not reactive on its own: it is expected to read the
 host's locale on every call, so a language change re-renders through the same
 path as everything else on screen. (That only works for labels read during
-render. `HSectionCard` reads its "Expert" label once at setup, so that one
+render. `HSectionCard` reads its "Caution" label once at setup, so that one
 does not follow a language change.)
 
 If you add a component that needs a word of its own, put it in `KIT_LABELS`
@@ -3201,8 +3202,8 @@ differently.
 | `readFullText`                         | Read the full text                           | HTextCard                                              |
 | `loading`                              | Loading                                      | HandyLoader                                            |
 | `recommended`                          | Recommended                                  | HRadioRow                                              |
-| `expert`                               | Expert                                       | HSectionCard                                           |
-| `proModeTip`                           | A Pro mode feature. You see it…              | HModeBadge (tooltip, name)                             |
+| `caution`                              | Caution                                      | HSectionCard                                           |
+| `expertModeTip`                        | An Expert mode feature. You see it…          | HModeBadge (tooltip, name)                             |
 | `debugModeTip`                         | A developer mode tool, for…                  | HModeBadge (tooltip, name)                             |
 | `tipLocked`                            | Locked. Press Esc or click outside to close. | HHelpTip                                               |
 | `tipLockedTouch`                       | Locked. Tap outside to close.                | HHelpTip                                               |

@@ -21,9 +21,9 @@
 // a mode is on, so a person can tell what would go away if the switch went
 // off. Two modes, two sizes:
 //
-//   mode "pro"   — Pro mode: real users who want more. Purple, the
+//   mode "expert" — Expert mode: real users who want more. Purple, the
 //                  workspace_premium icon.
-//        "debug" — developer mode: the team's tools. Warning text tier, the
+//        "debug"  — developer mode: the team's tools. Warning text tier, the
 //                  bug_report icon.
 //   full         — icon and word in a pill, where there is room: a section
 //                  heading on a wide screen, the settings section that holds
@@ -31,7 +31,7 @@
 //   compact      — the coloured icon alone: on a phone nearly always, and in
 //                  a row, a readout or a menu item at any width.
 //
-// The words Pro and Debug are mode names and are never translated (design.md
+// The words Expert and Debug are mode names and are never translated (design.md
 // 10.2). The tooltip is a sentence and is a kit label; `tooltip` overrides it
 // for an app whose switch is somewhere other than Settings.
 import { computed } from "vue";
@@ -39,23 +39,23 @@ import { kitLabel } from "./labels";
 
 const props = withDefaults(
   defineProps<{
-    mode?: "pro" | "debug";
+    mode?: "expert" | "debug";
     /** the icon alone, for a phone, a row, a readout or a menu item */
     compact?: boolean;
     /** replaces the kit's tooltip sentence (and the accessible name) */
     tooltip?: string;
   }>(),
-  { mode: "pro", compact: false, tooltip: "" }
+  { mode: "expert", compact: false, tooltip: "" }
 );
 
 const icon = computed(() =>
   props.mode === "debug" ? "bug_report" : "workspace_premium"
 );
-const word = computed(() => (props.mode === "debug" ? "Debug" : "Pro"));
+const word = computed(() => (props.mode === "debug" ? "Debug" : "Expert"));
 const tip = computed(
   () =>
     props.tooltip ||
-    kitLabel(props.mode === "debug" ? "debugModeTip" : "proModeTip")
+    kitLabel(props.mode === "debug" ? "debugModeTip" : "expertModeTip")
 );
 </script>
 
@@ -90,7 +90,7 @@ const tip = computed(
   margin-right: -0.4px;
 }
 
-.h-mode-badge--pro {
+.h-mode-badge--expert {
   --h-mode-color: var(--color-text-connected);
 }
 
