@@ -95,7 +95,9 @@ async function applyLocale(locale: Locale): Promise<void> {
   }
 
   const pack = quasarPacks.get(locale);
-  if (pack) Lang.set(pack);
+  // Quasar 2.36 types a pack's `formatNumber` differently in its language
+  // files than in `Lang.set`, so its own packs don't type-check. Same object.
+  if (pack) Lang.set(pack as Parameters<typeof Lang.set>[0]);
   i18n.global.locale.value = locale;
   document.documentElement.setAttribute("lang", locale);
 }

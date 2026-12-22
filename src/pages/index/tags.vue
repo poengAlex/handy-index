@@ -163,8 +163,9 @@
                     {{ $n(summary.count) }}
                   </span>
                 </HChip>
-                <!-- right-click / long-press, so the cloud costs no pixels -->
-                <q-menu context-menu touch-position>
+                <!-- right-click / long-press, so the cloud costs no pixels.
+                     Half the window at most: see VideoCard's menu -->
+                <q-menu context-menu touch-position max-width="50vw">
                   <q-list dense class="tags-page__menu">
                     <q-item
                       v-close-popup
@@ -592,7 +593,7 @@ const countLabel = computed(() => {
 <style lang="scss">
 // unscoped — the menu teleports to the body, outside this page's scope
 .tags-page__menu {
-  min-width: 200px;
+  min-width: min(200px, 50vw);
   font-family: var(--font-brand);
 }
 </style>

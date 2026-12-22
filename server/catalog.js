@@ -105,8 +105,7 @@ async function* arrayElements(body) {
       const code = text.charCodeAt(i);
       if (inString) {
         if (escaped) escaped = false;
-        else if (code === 92)
-          escaped = true; // \
+        else if (code === 92) escaped = true; // \
         else if (code === 34) inString = false; // "
         continue;
       }

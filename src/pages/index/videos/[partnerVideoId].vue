@@ -238,7 +238,8 @@
                   class="video-page__tag-link"
                 >
                   <HChip :label="tag" />
-                  <q-menu context-menu touch-position>
+                  <!-- half the window at most: see VideoCard's menu -->
+                  <q-menu context-menu touch-position max-width="50vw">
                     <q-list dense class="video-page__tag-menu">
                       <q-item
                         v-close-popup
@@ -1836,7 +1837,7 @@ async function submitComment() {
 
 // unscoped — the menu teleports to the body, outside this page's scope
 .video-page__tag-menu {
-  min-width: 200px;
+  min-width: min(200px, 50vw);
   font-family: var(--font-brand);
 }
 </style>
