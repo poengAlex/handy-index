@@ -15,6 +15,210 @@ Format, which the CLI reads (`tools/kit/lib/changelog.mjs`):
 - Any number of `Consumer action:` lines, each an instruction an app's AI can
   carry out on its own. An entry without one is information only.
 
+## unreleased — Pro mode is now Expert mode, and the Expert pill is now Caution
+
+The owner, 2026-12-02: Pro mode is called Expert mode. The mode badge's
+`mode="pro"` is now `mode="expert"` (still the default, still purple with
+`workspace_premium`), and its word is Expert, which stays English in every
+language like Debug. The kit label `proModeTip` is now `expertModeTip` ("An
+Expert mode feature. You see it because Expert mode is on in Settings.").
+`.text-pro-token` is now `.text-expert-token`. `HInfoCard` items and
+`HLabeledSlider` take `mode: "expert"`. So that two things aren't both called
+Expert, `HSectionCard`'s Expert pill is now the Caution pill: the prop
+`expert` is now `caution`, its class `.h-section-card__caution`, its kit label
+`caution` ("Caution"). No old names are kept.
+
+Consumer action: replace every `mode="pro"` / `mode: "pro"` with `mode="expert"` / `mode: "expert"` (HModeBadge, HInfoCard items, HLabeledSlider).
+Consumer action: replace `.text-pro-token` with `.text-expert-token`.
+Consumer action: if the app translates kit labels, rename `proModeTip` to `expertModeTip` and say Expert mode in every language (the word Expert stays English), and rename the label `expert` to `caution` with a translated "Caution".
+Consumer action: replace `HSectionCard`'s `expert` prop with `caution`.
+Consumer action: rename the app's own Pro mode to Expert mode: the switch's label, tooltips, help, docs, tests, and the setting itself (with a migration that reads the old saved value once).
+
+## unreleased — A labeled slider can wear the mode badge
+
+`HLabeledSlider` takes `mode` ("pro" or "debug"): the compact `HModeBadge`
+shows after the label and its ?. For a slider that is only there because a
+mode is on and has no card heading of its own to carry the badge. Without
+`mode` a slider is as it was, and one with it is the same height. The vanilla
+kit's `<h-labeled-slider>` takes `mode` from 1.16.0.
+
+Consumer action: if a card has a heading only to carry the Pro badge for the one slider in it, give the slider `mode="pro"` and drop the heading.
+
+## unreleased — An info card row can wear the mode badge
+
+`HInfoCard`'s items take `mode` ("pro" or "debug"): the compact `HModeBadge`
+shows after that row's label. For a card where only some rows are there
+because a mode is on; a card that is Pro as a whole keeps the badge in its
+`action` slot. Without `mode` a row is as it was.
+
+Consumer action: if a card marks its heading as Pro while only some of its rows are, give those rows `mode: "pro"` and take the badge off the heading.
+
+## unreleased — Links and pictures no longer drag
+
+The browser let every link and picture be dragged, with its address and a "+"
+by the pointer, so a button or a tile with a link looked draggable. The kit
+now stops those drags: `installHandyKit` installs `installLinkDragGuard`
+(`link-drag.ts`), so an app has nothing to switch on. Anything with
+`draggable="true"` still drags, and a drag that begins on a link or a picture
+inside it now moves the whole thing (in Chromium and Safari; Firefox has no
+`-webkit-user-drag`). Dropping files in is unchanged.
+
+Consumer action: if the app needs a link or a picture to be dragged out, set `draggable="true"` on it. If the app already stops link or picture drags itself (`draggable="false"`, `-webkit-user-drag: none`, a `dragstart` handler for it), drop that.
+
+## unreleased — HMediaTile lifts as one card on hover
+
+The hover lift covered the picture alone, so the name and the caption under
+it looked left out, and on dark the hairline switched on and off. Now a card
+fades in behind the picture, the name and the caption together (180ms, as
+design.md's hover timing says), reaching `--space-xs` past their edges so
+nothing moves: the card fill and `--shadow-md` on light, the elevated fill
+and a hairline on dark. Two new knobs: the `hovered` prop keeps it lifted
+for a host that lays its own buttons over the tile, and
+`--h-media-tile-hover-pad` sets how far the card reaches (half the gap, for
+a grid tighter than 16px).
+
+Consumer action: if the app lays its own buttons or overlays over an `HMediaTile`, pass `:hovered` while the pointer is anywhere on the tile, so the card doesn't flicker as it crosses them. In a grid with a gap under 16px, set `--h-media-tile-hover-pad` to half the gap, on the grid or on the tiles. If the app styled `.h-media-tile__poster`'s hover shadow or outline itself, drop that.
+
+## unreleased — HList with a title: room under the last row
+
+A ruling of 2026-11-20 (design.md 6.5, v4.26, S on /test/toggle-rows). An
+`HList` with a `title` or a `hint` gives its last row 24px under its text
+instead of 12px, so the text sits as far from the card's bottom as the
+heading does from its top. The row takes the room itself, so its hover tint
+still reaches the card's bottom edge and corners. Untitled and separated
+lists are unchanged.
+
+Consumer action: look for titled `HList`s whose last row the app pads or margins at the bottom itself, or cards that add bottom padding under a titled list, and drop that, since the kit now adds it.
+
+## unreleased — HFatSlider emits change and pan, like HLabeledSlider
+
+`HFatSlider` now emits `change` (the commit, on release and per keyboard
+step) and `pan` (`"start"` / `"end"` around a drag) besides
+`update:modelValue`, the same events as `HLabeledSlider`'s single track. A
+wrapper that sends to a device (debounce during the drag, commit on release)
+can now drive both sliders with the same handlers instead of guessing the
+drag from pointer events. Nothing changes for an app that only uses `v-model`.
+
+Consumer action: if the app wraps `HFatSlider` and detects its drag with its own pointerdown/pointerup listeners, listen to `@pan` and `@change` instead, as it does for `HLabeledSlider`.
+
+## unreleased — HList hint: toggle rows in a card with a heading
+
+A ruling of 2026-11-19 (design.md 6.5, v4.24). `HList` takes `hint`, one line
+in small grey type under its `title`, 8px under the heading and 8px above the
+first row. A titled list is the card: the heading, its line and the rows share
+the 24px inset, so the hairlines line up with the text, a row's hover tint
+reaches the card's sides, and the last row meets the card's bottom edge. One
+or two toggles are better each their own card (`HList separated`), with what a
+heading would say in the label and caption; three or more related ones go in
+one titled list.
+
+Consumer action: find every `HList` inside a section card or a card of the app's own (`HSectionCard`, an `o-card`, an `HInfoCard`) whose rows are pulled flush with `padding-left: 0` / `padding-right: 0`, and make the list the card instead: move the card's title and one-line hint to `HList`'s `title` and `hint`, drop the outer card and the padding override. If the card holds one or two toggles and nothing else, prefer `HList separated` with one `HToggleRow` per setting, putting the heading's words in the label and the hint in the caption. Leave cards that mix a list with sliders or buttons as they are and note them for the owner.
+
+## unreleased — Skeletons, HMenuItem and menu items at 44px
+
+Two rulings of 2026-11-18 (design.md 6.5 Menu, 6.6 Skeletons), built.
+
+`HSkeleton` is one skeleton shape with the shimmer: `shape="line"` (as tall
+as the line of text it stands in for, a bar in its middle), `"block"` (a
+height or a `ratio`) or `"circle"`. The fill is the surface's chip fill, and
+the shimmer holds still under reduced motion. `HSkeletonRow` is an `HListRow`
+with bars (`icon`, `caption`, `labelWidth`, `captionWidth`), as tall as the
+row that replaces it: 65px with a caption, 52px without. `HInfoCard` takes
+`loading: true` on an item: the label shows, with a shimmering bar for the
+value instead of the dash. `HListRow` has a `#caption` slot.
+
+`HMenuItem` is one item of a `q-menu`: 44px, a 20px icon 12px before the
+label, a `shortcut` or a chevron (`more`) at the end, `choice` + `selected`
+for a check in the icon's place, `danger` in red, `disable` at 50%. The kit's
+menu skin now gives a plain `q-item` in any `q-menu` (a select's options too)
+the same line: 44px tall, also when `dense`, a 20px avatar icon in the
+secondary grey 12px before the label, and the side section in the tertiary
+grey. A `q-list` straight in a `q-menu` gets 8px above and below. `HListRow`
+in a menu is left at its 52px.
+
+Consumer action: open every `q-menu` in the app and look at its items: they are now 44px tall (a `dense` one was 32px), with 16px on each side and 16px text, so a long menu is taller and may need to scroll. Replace hand-built items (`q-item` with an avatar icon, a side shortcut, a hand-coloured delete, a check of their own) with `HMenuItem` (`icon`, `shortcut`, `more`, `choice` + `selected`, `danger`, `disable`), keeping the `v-close-popup` on each; drop icon sizes of 18px set on menu icons, and replace an `HListRow` used as a menu item with `HMenuItem`.
+Consumer action: replace hand-built loading placeholders for lists, tiles and cards of values (still grey bars, Quasar's `q-skeleton`, a copied shimmer, a dash for a value not read yet) with `HSkeletonRow`, `HSkeleton` and `HInfoCard`'s `loading: true`; keep the spinner where the layout isn't known, and keep the dash only for a value that isn't available.
+
+## unreleased — HSteps, HErrorPage and HPageHeader
+
+Three new components, built to the design.md rulings of 2026-11-18.
+`HSteps` (6.8, Steps) shows where you are in a setup of up to five steps:
+numbered 32px circles joined by a line, each step's name under it, done in
+the success colour with a check, the current step Brand Blue, the rest grey
+(onboardingv4's numbered circles, option C on `/test/stepper`).
+`HErrorPage` (7.4) is the full-page 404 or 500: the brand mark, a heading,
+one line, "Error 404 · " and the address in small grey type, then the likely
+fix and the other way out (C+ on `/test/error-page`). `HPageHeader` (6.8,
+7.1) heads a page on a wide screen: its title, an optional lead, and its
+actions as labelled buttons on the right (D on `/test/page-header`); below
+600px it keeps only the lead, and the title and actions belong in
+`HPageBar`. `HPageBar` itself is unchanged. Two new kit labels: `stepDone`
+("{label}, done") and `errorCode` ("Error {value}").
+
+Consumer action: an app that translates the kit's labels adds `stepDone` ("{label}, done") and `errorCode` ("Error {value}") to its translations, keeping `{label}` and `{value}` as they are; without them they read in English.
+Consumer action: an app with its own 404 or 500 page (handy-index's NotFound, onboardingv4's `[...path].vue`, scripter4's stock Quasar page) may swap it for `HErrorPage`, with the words from the README's example; an app with its own numbered setup steps (onboardingv4's q-stepper with `StepNumber`) may swap them for `HSteps`; an app that heads its pages with its own title and lead on a wide screen may use `HPageHeader`. None of this is required.
+
+## unreleased — HGraph's ramp is blue, purple, grey; small charts draw three level lines
+
+`HGraph` follows the design.md 6.7 rulings of 2026-11-18. The series ramp is
+Brand Blue, then Connected Purple (`#c86ee8` on dark), then Slate Gray (white
+at 55% on dark), then Divider Gray (white at 30%). It was Brand Blue, Dark
+Charcoal, Slate Gray, Divider Gray. The token names stay
+`--color-chart-hero`, `-2`, `-3`, `-4`; the kit still defines none, so the new
+ramp is the fallback in `graph-theme.ts`. A chart under 200px tall now draws
+level lines at 0, 50 and 100 instead of five; 200px and taller keeps 0, 25,
+50, 75 and 100 (`SMALL_GRAPH_HEIGHT` and `levelSplits()`, exported). A
+region's `color` is optional: without one it is Connected Purple
+(`--color-accent`, the new `GraphTheme.region`), at 14% and 30% as before.
+The selection ring and the time axis (m:ss, or `x-mode="ms"`) are unchanged
+and already match the spec. The vanilla `<h-graph>` does the same.
+
+Consumer action: find every `HGraph` whose series leave out `color` and rely on the second, third or fourth ramp slot (or read `resolveGraphTheme().series[1]` for a legend or a matching colour): slot two is now Connected Purple, not Dark Charcoal, and slot three on dark is white at 55%, not 85%. Where purple there would read as "connected", give the series its own colour; update any legend text that names the old colours. (scripter4 gives every series its own colour, so its charts don't change.)
+Consumer action: check each `HGraph` under 200px tall that leaves out `ySplits` (scripter4: the pattern editor's 120px preview strip): it now draws level lines at 0, 50 and 100 instead of five. Pass `:y-splits` only if that chart truly needs all five.
+Consumer action: an app that gives its regions colours of its own (scripter4's bookmarks, capture and quick-reference spans) keeps them; to use the default, leave out `color`. An app that hard-codes `#a121ce` on its regions may drop it.
+Consumer action: an app that writes its own x labels with `format-x` must not write a clock with milliseconds (`0:12.250`); use the default m:ss, or milliseconds (`x-mode="ms"`, or a format like scripter4's pattern editor's `123 ms`).
+
+## unreleased — Chips are 40px tall, and a bare HandyBackground is a page's background
+
+`HChip` is at least 40px tall (it was 39px), the least touch target on a
+touch screen (design.md 8.7), for apps that wrap a chip in a button as a
+filter. `HandyBackground` without a `scene` or a `config` is now a page's
+background as design.md 6.11 has it: the Aurora look (`erin`), no entrance,
+staying put and still. Before, it was the `handy` scene with its own motion,
+entrance and parallax. A named scene still brings its own. design.md 6.11 is
+ratified, so the background has a showcase use.
+
+Consumer action: if the app renders `<HandyBackground />` without a `scene` and wanted the old moving `handy` look, pass `scene="handy"`; an app with a background setting passes `scene`, `attach` and `motion` from it every time (design.md 6.11 lists the choices).
+Consumer action: check a row of chips that relied on 39px, such as a toolbar sized to it.
+
+## unreleased — A row's icon is centred on all its text again
+
+`HListRow` (so `HToggleRow`, `HRadioRow`, `HFileRow` and every `HList`) and
+`HNavCard` centre their icon on all the text, label and caption together, as
+they did before the compact rows: with a caption that wraps, the icon sits in
+the middle of the lines rather than beside the label and the caption's first
+line. The compact spacing stays (12px above and below, the caption right
+under the label). The owner's pick: B with F's spacing on brand-ux
+`/test/row-icon-align`.
+
+Consumer action: look for a probe or test that checks where a row's or a nav card's icon sits; it is now in the middle of the row's text, not 8.4px (rows) or 2px (nav cards) below the top of it.
+
+## unreleased — Rows and nav cards are more compact, their icon beside the label
+
+`HListRow` (so `HToggleRow`, `HRadioRow`, `HFileRow` and every `HList`) and
+`HNavCard` have 12px above and below the text instead of 16px (new token
+`--row-pad-y`), and a row's caption sits right under its label without
+q-item's 4px. A row with a one-line caption is 65px instead of 77px, a nav
+card 68px instead of 76px; a row without a caption keeps its 52px least
+height. The row's own icon (the `icon` prop, with a caption) and the nav
+card's chip are centred on the label and the caption's first line and stay
+there when the caption wraps, instead of sliding down beside the caption.
+Without a caption, and for a `#leading` slot (a radio, a thumbnail), they stay
+centred as before. On a phone `HToggleRow`'s switch follows the new padding.
+The owner's pick: C with F's spacing on brand-ux `/test/row-icon-align`.
+
+Consumer action: look for anything sized to the old row heights (a skeleton or placeholder for a 77px row or a 76px nav card, a probe or test that checks a row's height or its icon's position) and update it: a row with a one-line caption is now 65px, a nav card 68px.
+
 ## unreleased — HModeBadge's pill is centred
 
 The full-size `HModeBadge` had 6px of padding before the icon and 16px after

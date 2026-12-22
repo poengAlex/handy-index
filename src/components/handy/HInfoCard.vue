@@ -8,16 +8,21 @@
     </div>
     <slot />
     <dl class="h-info__list">
-      <div v-for="item in items" :key="item.label" class="h-info__row">
+      <div v-for="(item, i) in items" :key="item.label" class="h-info__row">
         <dt>
-          <span class="text-body-sm">{{ item.label }}</span>
+          <span class="h-info__label">
+            <span class="text-body-sm">{{ item.label }}</span>
+            <HModeBadge v-if="item.mode" :mode="item.mode" compact />
+          </span>
           <span v-if="item.note" class="text-caption h-info__note">{{
             item.note
           }}</span>
         </dt>
         <dd class="text-body-compact">
+          <!-- still reading it: a shimmering bar, never the dash (6.6) -->
+          <HSkeleton v-if="item.loading" :width="i % 2 ? 48 : 72" />
           <span
-            v-if="!isBlank(item.value)"
+            v-else-if="!isBlank(item.value)"
             :class="{ 'h-info__value--highlight': item.highlight }"
             >{{ item.value
             }}<q-tooltip
@@ -28,12 +33,12 @@
             ></span
           >
           <span
-            v-if="item.bool !== undefined"
+            v-if="!item.loading && item.bool !== undefined"
             :class="['h-info__pill', `h-info__pill--${boolTone(item)}`]"
             >{{ boolLabel(item) }}</span
           >
           <span
-            v-else-if="item.badge"
+            v-else-if="!item.loading && item.badge"
             :class="[
               'h-info__pill',
               `h-info__pill--${item.badgeColor ?? 'primary'}`
@@ -51,12 +56,18 @@
 // The info card (design.md 6.5): a plain card of key/value rows for device
 // data. Label = secondary small, value = body-compact. Hairline dividers
 // only because rows are dense.
+// A value still being read (`loading`) is a shimmering bar; the dash is
+// only for a value that isn't available (design.md 6.6, Skeletons).
 // Booleans render as state pills, never raw true/false: on-and-good =
 // positive, on-and-bad (error flag) = negative, off = muted. Highlighted
-// values use the success text token. Slot above the list hosts gauges; the
-// "action" slot puts one icon-only control on the title row's right edge
+// values use the success text token. The mode field marks a row that is only there
+// because Expert or developer mode is on, with the compact mode badge after its
+// label, for a card where the other rows are everyone's. Slot above the list
+// hosts gauges; the "action" slot puts one icon-only control on the title row's right edge
 // (refresh and friends) — it never grows the row, so a card with an action
 // lines up with one without.
+import HModeBadge from "./HModeBadge.vue";
+import HSkeleton from "./HSkeleton.vue";
 import { kitLabel } from "./labels";
 
 export interface InfoItem {
@@ -73,6 +84,10 @@ export interface InfoItem {
   falseLabel?: string;
   /** the true state is a problem (e.g. "Charger fault") */
   error?: boolean;
+  /** only there because a mode is on: the mode badge after the label */
+  mode?: "expert" | "debug";
+  /** still being read: a shimmering bar in the value's place (design.md 6.6) */
+  loading?: boolean;
 }
 
 withDefaults(defineProps<{ title?: string; items: InfoItem[] }>(), {
@@ -92,7 +107,12 @@ function isBlank(value: string | null | undefined): boolean {
 }
 
 function isEmpty(item: InfoItem): boolean {
-  return isBlank(item.value) && item.bool === undefined && !item.badge;
+  return (
+    !item.loading &&
+    isBlank(item.value) &&
+    item.bool === undefined &&
+    !item.badge
+  );
 }
 
 function boolTone(item: InfoItem): string {
@@ -156,6 +176,12 @@ function boolTone(item: InfoItem): string {
     gap: var(--space-xs);
     text-align: right;
   }
+}
+
+.h-info__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
 }
 
 .h-info__note {

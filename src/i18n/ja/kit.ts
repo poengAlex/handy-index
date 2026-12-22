@@ -12,16 +12,20 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "閉じる",
   more: "その他",
+  // the small line on a full-page error, before the page's address
+  errorCode: "エラー {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}、完了",
   copy: "コピー",
   copyKey: "connection keyをコピー",
   dismiss: "閉じる",
   readFullText: "全文を読む",
   loading: "読み込み中",
   recommended: "おすすめ",
-  expert: "上級者向け",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip:
-    "Pro モードの機能です。設定で Pro モードがオンになっているため表示されています。",
+  caution: "注意",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "Expert モードの機能です。設定で Expert モードがオンになっているため表示されています。",
   debugModeTip:
     "開発者モードのツールで、チーム専用です。ほかの人には表示されません。",
 

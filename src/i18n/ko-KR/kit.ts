@@ -12,15 +12,20 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "닫기",
   more: "더보기",
+  // the small line on a full-page error, before the page's address
+  errorCode: "오류 {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, 완료",
   copy: "복사",
   copyKey: "connection key 복사",
   dismiss: "닫기",
   readFullText: "전체 내용 읽기",
   loading: "불러오는 중",
   recommended: "추천",
-  expert: "전문가용",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip: "Pro 모드 기능이에요. 설정에서 Pro 모드가 켜져 있어서 보여요.",
+  caution: "주의",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "Expert 모드 기능이에요. 설정에서 Expert 모드가 켜져 있어서 보여요.",
   debugModeTip:
     "개발자 모드 도구로, 팀 전용이에요. 다른 사람에게는 보이지 않아요.",
 

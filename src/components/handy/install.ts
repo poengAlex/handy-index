@@ -6,13 +6,15 @@
 //   export default defineBoot(() => installHandyKit({ labels }));
 //
 // Everything here configures Quasar globally (the icon map, slider prop
-// defaults, the toast position) or the kit itself (its label translator).
+// defaults, the toast position), the page (links and pictures don't drag) or
+// the kit itself (its label translator).
 // The global CSS it pairs with is styles/kit.scss; the build fixes are vite.ts.
 
 import { IconSet, Notify, QRange, QSlider, Screen } from "quasar";
 import { watchEffect } from "vue";
 
 import { setKitLabelResolver, type KitLabelResolver } from "./labels";
+import { installLinkDragGuard } from "./link-drag";
 
 export interface HandyKitOptions {
   /** Translator for the kit's own strings; see labels.ts. */
@@ -84,6 +86,8 @@ export function installHandyKit(options: HandyKitOptions = {}): void {
   watchEffect(() => {
     Notify.setDefaults({ position: Screen.lt.md ? "bottom" : "top-right" });
   });
+
+  installLinkDragGuard();
 
   if (options.labels) setKitLabelResolver(options.labels);
 }

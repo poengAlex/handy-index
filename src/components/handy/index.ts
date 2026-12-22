@@ -55,9 +55,11 @@ export { default as HSectionCard } from "./HSectionCard.vue";
 export { default as HTextCard } from "./HTextCard.vue";
 export { default as HNavCard } from "./HNavCard.vue";
 export { default as HPageBar } from "./HPageBar.vue";
+export { default as HPageHeader } from "./HPageHeader.vue";
 export { default as HActionDock } from "./HActionDock.vue";
 export { default as HProductCard } from "./HProductCard.vue";
 export { default as HModal } from "./HModal.vue";
+export { default as HMenuItem } from "./HMenuItem.vue";
 export { default as HList } from "./HList.vue";
 export { default as HListRow } from "./HListRow.vue";
 export { default as HRadioRow } from "./HRadioRow.vue";
@@ -79,7 +81,12 @@ export {
   snapTo,
   type DragXLimits
 } from "./graph-edit";
-export { resolveGraphTheme, watchGraphTheme } from "./graph-theme";
+export {
+  levelSplits,
+  resolveGraphTheme,
+  SMALL_GRAPH_HEIGHT,
+  watchGraphTheme
+} from "./graph-theme";
 export {
   funscriptToPoints,
   parseFunscript,
@@ -103,15 +110,19 @@ export { default as HFeedbackCard } from "./HFeedbackCard.vue";
 export { default as HStatusBadge } from "./HStatusBadge.vue";
 export { default as HModeBadge } from "./HModeBadge.vue";
 export { default as HEmptyState } from "./HEmptyState.vue";
+export { default as HErrorPage } from "./HErrorPage.vue";
 export { default as HSuccessMoment } from "./HSuccessMoment.vue";
 export { default as HSuccessMark } from "./HSuccessMark.vue";
 export { default as HInlineDots } from "./HInlineDots.vue";
 export { default as HandyLoader } from "./HandyLoader.vue";
+export { default as HSkeleton } from "./HSkeleton.vue";
+export { default as HSkeletonRow } from "./HSkeletonRow.vue";
 export { default as HCircleProgress } from "./HCircleProgress.vue";
 
 // Navigation & chrome
 export { default as HDrawerItem } from "./HDrawerItem.vue";
 export { default as HThemeToggle } from "./HThemeToggle.vue";
+export { default as HSteps } from "./HSteps.vue";
 
 // Brand
 export { default as HLogo } from "./HLogo.vue";

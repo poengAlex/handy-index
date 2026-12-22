@@ -37,7 +37,7 @@ const emit = defineEmits<{ click: [] }>();
   align-items: center;
   gap: var(--row-icon-gap);
   width: 100%;
-  padding: var(--space-sm) var(--card-inset);
+  padding: var(--row-pad-y) var(--card-inset);
   border-radius: var(--radius-lg);
   background: var(--color-bg-card);
   border: none;
@@ -66,6 +66,8 @@ const emit = defineEmits<{ click: [] }>();
   background: var(--color-bg-page-alt);
   color: var(--color-text-primary);
   flex-shrink: 0;
+  // centred on all the text, as HListRow's icon (B on brand-ux
+  // /test/row-icon-align)
 }
 
 .h-navcard__text {

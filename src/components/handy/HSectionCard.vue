@@ -1,7 +1,7 @@
 <template>
   <section class="h-section-card">
     <div
-      v-if="title || expert || help || $slots.action"
+      v-if="title || caution || help || $slots.action"
       class="h-section-card__head"
     >
       <span v-if="title" class="h-section-card__title text-h5">{{
@@ -15,8 +15,8 @@
         :detail="helpDetail"
         :note="helpNote"
       />
-      <span v-if="expert" class="h-section-card__expert text-caption">{{
-        kitLabel("expert")
+      <span v-if="caution" class="h-section-card__caution text-caption">{{
+        kitLabel("caution")
       }}</span>
       <div v-if="$slots.action" class="h-section-card__action">
         <slot name="action" />
@@ -35,7 +35,7 @@
 //
 // It exists because that shape kept being re-assembled from a bare div plus a
 // span plus a paragraph, and the three things that make such a card legible —
-// a "?" that carries the long explanation, an "Expert" marker, and one action on
+// a "?" that carries the long explanation, a "Caution" marker, and one action on
 // the title row — were each done differently every time, or skipped.
 //
 // The help "?" is deliberately part of the HEADER rather than something the
@@ -62,7 +62,7 @@ withDefaults(
     /** Closing tooltip line — normally the symptom that leads someone here. */
     helpNote?: string;
     /** Flags the card as one to leave alone without a reason to touch it. */
-    expert?: boolean;
+    caution?: boolean;
   }>(),
   {
     title: "",
@@ -71,7 +71,7 @@ withDefaults(
     helpTitle: "",
     helpDetail: "",
     helpNote: "",
-    expert: false
+    caution: false
   }
 );
 </script>
@@ -112,7 +112,7 @@ withDefaults(
   gap: var(--space-xs);
 }
 
-.h-section-card__expert {
+.h-section-card__caution {
   padding: 2px 8px;
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--color-text-tertiary) 18%, transparent);

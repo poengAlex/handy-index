@@ -5,7 +5,8 @@ import type enUS from "../en-US/errors";
 const errors: typeof enUS = {
   notFound: {
     title: "Здесь ничего нет",
-    body: "По этой ссылке в индексе ничего не найдено."
+    body: "По этой ссылке в индексе ничего не найдено.",
+    goBack: "Назад"
   }
 };
 

@@ -50,11 +50,10 @@
 // that can't zoom, the wheel stays what it is everywhere else on the page —
 // scroll.
 //
-// Series colours come from the design.md 6.7 chart ramp — hero Brand Blue,
-// then Dark Charcoal → Slate Gray → Divider Gray (white-opacity ladder on
-// dark). That ramp is an emphasis ladder, not a set of equal hues: the quiet
-// steps are hard to tell apart on their own, so any multi-series chart needs a
-// legend or direct labels beside it. The component ships none — per design.md 6.1
+// Series colours come from the design.md 6.7 chart ramp: Brand Blue, then
+// Connected Purple, then Slate Gray, then Divider Gray (lighter tints and
+// white opacity on dark). Any multi-series chart needs a legend or direct
+// labels beside it. The component ships none — per design.md 6.1
 // components emit and pages decide, and the page owns that legend.
 //
 // Editing follows the same rule: every gesture is reported, none is applied.
@@ -92,7 +91,7 @@ import {
   snapTo
 } from "./graph-edit";
 import { pinchWindow, type XWindow } from "./graph-pinch";
-import { resolveGraphTheme, watchGraphTheme } from "./graph-theme";
+import { levelSplits, resolveGraphTheme, watchGraphTheme } from "./graph-theme";
 import type {
   GraphMarker,
   GraphPoint,
@@ -425,15 +424,10 @@ const timeAxis = computed(
   () => !props.formatX && (props.xMode === "time" || props.xMode === "ms")
 );
 
-const ySplits = computed(() => {
-  if (props.ySplits) return props.ySplits;
-  // ascending whichever way round the domain was given — uPlot wants splits in
-  // order, and clampToDomain deliberately accepts [100, 0]
-  const lo = Math.min(props.yDomain[0], props.yDomain[1]);
-  const hi = Math.max(props.yDomain[0], props.yDomain[1]);
-  const step = (hi - lo) / 4;
-  return [lo, lo + step, lo + step * 2, lo + step * 3, hi];
-});
+// five level lines on a large chart, three on a small one (graph-theme.ts)
+const ySplits = computed(
+  () => props.ySplits ?? levelSplits(props.yDomain, props.height)
+);
 
 // -------------------------------------------------------------- chart options
 
@@ -770,7 +764,8 @@ function drawOverlay(u: uPlot) {
     if (x1 < left || x0 > left + width) continue;
     const from = Math.max(x0, left);
     const to = Math.min(x1, left + width);
-    ctx.fillStyle = region.color;
+    const fill = region.color ?? colors.value.region;
+    ctx.fillStyle = fill;
     ctx.globalAlpha = region.selected ? 0.3 : 0.14;
     ctx.fillRect(from, top, to - from, height);
     ctx.globalAlpha = 1;
@@ -793,7 +788,7 @@ function drawOverlay(u: uPlot) {
     if (!region.selected) continue;
     // edge rules: they carry the emphasis, and they are the only thing a
     // zero-length region (a freshly dropped marker) can draw at all
-    ctx.strokeStyle = region.color;
+    ctx.strokeStyle = fill;
     ctx.lineWidth = 2 * dpr;
     ctx.beginPath();
     for (const x of [x0, x1]) {

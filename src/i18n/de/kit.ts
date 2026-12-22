@@ -12,6 +12,10 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "Schließen",
   more: "Mehr",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Fehler {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, erledigt",
   copy: "Kopieren",
   // `connection key` stays English, as everywhere in this locale
   copyKey: "Connection key kopieren",
@@ -19,10 +23,10 @@ const kit: typeof enUS = {
   readFullText: "Ganzen Text lesen",
   loading: "Wird geladen",
   recommended: "Empfohlen",
-  expert: "Für Experten",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip:
-    "Eine Funktion des Pro-Modus. Du siehst sie, weil der Pro-Modus in den Einstellungen an ist.",
+  caution: "Vorsicht",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "Eine Funktion des Expert-Modus. Du siehst sie, weil der Expert-Modus in den Einstellungen an ist.",
   debugModeTip:
     "Ein Werkzeug des Entwicklermodus, nur fürs Team. Für alle anderen ist es ausgeblendet.",
 

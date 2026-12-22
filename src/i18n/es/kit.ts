@@ -12,16 +12,20 @@ import type enUS from "../en-US/kit";
 const kit: typeof enUS = {
   close: "Cerrar",
   more: "Más",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Error {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, completado",
   copy: "Copiar",
   copyKey: "Copiar la connection key",
   dismiss: "Descartar",
   readFullText: "Leer el texto completo",
   loading: "Cargando",
   recommended: "Recomendado",
-  expert: "Para expertos",
-  // HModeBadge's tooltip. "Pro" stays untranslated (design.md 10.2).
-  proModeTip:
-    "Una función del modo Pro. La ves porque el modo Pro está activado en Ajustes.",
+  caution: "Precaución",
+  // HModeBadge's tooltip. "Expert" stays untranslated (design.md 10.2).
+  expertModeTip:
+    "Una función del modo Expert. La ves porque el modo Expert está activado en Ajustes.",
   debugModeTip:
     "Una herramienta del modo desarrollador, solo para el equipo. Está oculta para todos los demás.",
 

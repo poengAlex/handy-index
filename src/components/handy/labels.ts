@@ -22,15 +22,15 @@ export const KIT_LABELS = {
   readFullText: "Read the full text",
   loading: "Loading",
   recommended: "Recommended",
-  /** Marks a control a casual user should leave alone (HSectionCard). */
-  expert: "Expert",
+  /** Marks a card a casual user should leave alone (HSectionCard). */
+  caution: "Caution",
   /**
    * The mode badge's tooltip and accessible name (HModeBadge). Says what the
-   * mark means and where the switch is. The badge's words, Pro and Debug,
+   * mark means and where the switch is. The badge's words, Expert and Debug,
    * are mode names and are not labels: they are never translated.
    */
-  proModeTip:
-    "A Pro mode feature. You see it because Pro mode is on in Settings.",
+  expertModeTip:
+    "An Expert mode feature. You see it because Expert mode is on in Settings.",
   debugModeTip:
     "A developer mode tool, for the team only. It's hidden from everyone else.",
   /**
@@ -128,7 +128,17 @@ export const KIT_LABELS = {
    * file's name: the row's own label, so it takes `kitLabelFor` like the
    * stepper's buttons, and a vue-i18n host needs no new slot for it.
    */
-  removeFile: "Remove {label}"
+  removeFile: "Remove {label}",
+  /**
+   * What a screen reader hears for a done step (HSteps), where the eye sees
+   * a check in a green circle. `{label}` is the step's name.
+   */
+  stepDone: "{label}, done",
+  /**
+   * The small grey line on a full-page error (HErrorPage), before the page's
+   * address. `{value}` is the HTTP status: "Error 404".
+   */
+  errorCode: "Error {value}"
 } as const;
 
 export type KitLabel = keyof typeof KIT_LABELS;
@@ -172,7 +182,8 @@ export type KitLabelWithLabel =
   | "sliderEditMin"
   | "sliderMax"
   | "sliderEditMax"
-  | "removeFile";
+  | "removeFile"
+  | "stepDone";
 
 /** One of those, with the control's name filled in. */
 export function kitLabelFor(key: KitLabelWithLabel, label: string): string {

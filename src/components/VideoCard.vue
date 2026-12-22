@@ -24,12 +24,19 @@
       <!-- Opened by the card's own triggers below, and placed at whatever
            was clicked, so Quasar's anchor wiring stays off. Mounted on first
            use: a shelf page draws hundreds of cards and opens a menu on
-           almost none of them. -->
+           almost none of them.
+
+           Quasar flips a menu that doesn't fit at the pointer to its other
+           side but never shrinks it, so one that fits on neither runs off
+           screen. At most half the window, it always fits on one. The ⋮ sits
+           in the corner and has the width to itself. -->
       <q-menu
         v-if="menuMounted"
         ref="menuRef"
         no-parent-event
         touch-position
+        max-height="50dvh"
+        :max-width="canHover ? '50vw' : undefined"
         :target="menuTarget"
       >
         <q-list dense class="video-card__menu">
@@ -424,7 +431,7 @@ async function downloadScript() {
 <style lang="scss">
 // unscoped — the menu teleports to the body, outside this component's scope
 .video-card__menu {
-  min-width: 200px;
+  min-width: min(200px, 50vw);
   font-family: var(--font-brand);
 }
 </style>

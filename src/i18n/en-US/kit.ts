@@ -14,6 +14,10 @@
 export default {
   close: "Close",
   more: "More",
+  // the small line on a full-page error, before the page's address
+  errorCode: "Error {value}",
+  // a finished step's accessible name in a row of setup steps
+  stepDone: "{label}, done",
   copy: "Copy",
   // the accessible name of the copy button beside a device's connection key
   copyKey: "Copy key",
@@ -22,12 +26,12 @@ export default {
   loading: "Loading",
   recommended: "Recommended",
   // HSectionCard's marker on a control a casual user should leave alone
-  expert: "Expert",
+  caution: "Caution",
   // HModeBadge's tooltip and accessible name: what the mark means and where
-  // the switch is. The badge's own words, Pro and Debug, are mode names and
+  // the switch is. The badge's own words, Expert and Debug, are mode names and
   // are never translated (design.md 10.2).
-  proModeTip:
-    "A Pro mode feature. You see it because Pro mode is on in Settings.",
+  expertModeTip:
+    "An Expert mode feature. You see it because Expert mode is on in Settings.",
   debugModeTip:
     "A developer mode tool, for the team only. It's hidden from everyone else.",
 

@@ -24,9 +24,11 @@
         </slot>
         <slot name="suffix" />
       </q-item-label>
-      <q-item-label v-if="caption" class="h-list-row__caption text-body-sm">{{
-        caption
-      }}</q-item-label>
+      <q-item-label
+        v-if="caption || $slots.caption"
+        class="h-list-row__caption text-body-sm"
+        ><slot name="caption">{{ caption }}</slot></q-item-label
+      >
       <div v-if="$slots.below" class="h-list-row__below">
         <slot name="below" />
       </div>
@@ -57,7 +59,8 @@
 // promises the forward page transition. The #below slot takes supplementary
 // content under the caption (a spec line, chips) — the row grows for it, so
 // keep it quiet. The #label slot replaces the label's plain text with markup
-// of its own (HFileRow's name, cut in the middle). The default slot is for
+// of its own (HFileRow's name, cut in the middle), and #caption the
+// caption's (HSkeletonRow's bars). The default slot is for
 // out-of-flow children — a q-tooltip for the row's shortcut, say. The whole
 // row is the tap target.
 const props = withDefaults(
@@ -92,7 +95,7 @@ function onClick() {
 .h-list-row {
   position: relative;
   min-height: 52px;
-  padding: var(--space-sm) var(--card-inset);
+  padding: var(--row-pad-y) var(--card-inset);
   color: var(--color-text-primary);
   // `to` renders the row as a router-link <a>, which app.scss's global
   // `a:hover { text-decoration: underline }` (0,1,1) then claims. !important
@@ -118,7 +121,10 @@ function onClick() {
   padding-left: var(--row-trailing-gap);
 }
 
-// keep the leading icon / control tight rather than the 56px avatar gutter
+// keep the leading icon / control tight rather than the 56px avatar gutter.
+// The icon is centred on all the text, label and caption together (Quasar's
+// avatar section is `justify-center`): the owner's pick, B on brand-ux
+// /test/row-icon-align (2026-11-18, after C had shipped in v4.19).
 .h-list-row__leading {
   min-width: 0;
   padding-right: var(--row-icon-gap);
@@ -155,7 +161,10 @@ function onClick() {
   flex-wrap: wrap;
 }
 
-.h-list-row__caption {
+// right under the label, without q-item's 4px between two labels, so label
+// and caption read as one block
+.h-list-row__label + .h-list-row__caption {
+  margin-top: 0;
   color: var(--color-text-secondary);
 }
 

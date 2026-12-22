@@ -97,6 +97,10 @@
   --modal-inset: var(--space-lg);
   --row-icon-gap: var(--space-sm);
   --row-trailing-gap: var(--space-sm);
+  /* Space above and below a list row's or a nav card's text [design.md 6.5]:
+     12px, so a row with a one-line caption is 65px (the owner's pick, F on
+     brand-ux /test/row-icon-align, 2026-11-18). */
+  --row-pad-y: 12px;
 
   /* Radius [design.md 5.4] */
   --radius-none: 0px;

@@ -22,6 +22,10 @@ withDefaults(defineProps<{ label?: string; icon?: string }>(), {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  // at least 40px tall, the least touch target (design.md 8.7), for a chip
+  // that an app wraps in a button as a filter; the text alone makes it 39px
+  min-height: 40px;
+  box-sizing: border-box;
   padding: 8px 16px;
   border-radius: var(--radius-full);
   background: var(--h-chip-bg);

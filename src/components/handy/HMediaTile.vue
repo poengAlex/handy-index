@@ -1,5 +1,5 @@
 <template>
-  <div class="h-media-tile">
+  <div class="h-media-tile" :class="{ 'h-media-tile--hovered': hovered }">
     <!-- disabled dims the button alone: what sits in the corner (a menu
          with Remove) still works for a file out of reach -->
     <button
@@ -33,6 +33,11 @@
 // button of its own. The poster box holds its shape with or without a
 // picture, so a poster arriving later never reflows the grid.
 //
+// It lifts as one card on hover, picture, name and caption together: a card
+// fades in behind all three, reaching a little past their edges, so nothing
+// moves. `hovered` keeps it lifted for a host that lays its own buttons over
+// the tile, where the pointer leaves the tile without leaving the card.
+//
 // From onboardingv4's library. The page lays tiles out in a grid at least
 // 160px a column (README, HMediaTile).
 import { computed } from "vue";
@@ -52,8 +57,16 @@ const props = withDefaults(
     /** Overrides what the name says the file is. */
     kind?: FileKind | undefined;
     disable?: boolean;
+    /** Shows the hover lift, for a host whose own buttons sit over the tile. */
+    hovered?: boolean;
   }>(),
-  { poster: "", durationMs: 0, caption: "", disable: false }
+  {
+    poster: "",
+    durationMs: 0,
+    caption: "",
+    disable: false,
+    hovered: false
+  }
 );
 
 const emit = defineEmits<{ click: [] }>();
@@ -68,7 +81,38 @@ const length = computed(() => formatDuration(props.durationMs));
   min-width: 0;
 }
 
+// the hover card, behind the picture and the text: a lift on light, a
+// hairline on dark (design.md 6.5), faded in and out rather than switched.
+// --h-media-tile-hover-pad is how far it reaches past them: a grid with a
+// gap under 16px sets it to half the gap, on the grid or on the tiles.
+.h-media-tile::before {
+  --pad: var(--h-media-tile-hover-pad, var(--space-xs));
+
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--pad));
+  border-radius: calc(var(--radius-sm) + var(--pad));
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+// a touch screen keeps :hover on the last thing touched (see HListRow)
+@media (hover: hover) {
+  .h-media-tile:has(> .h-media-tile__card:not(:disabled)):hover::before {
+    opacity: 1;
+  }
+}
+
+.h-media-tile--hovered:has(> .h-media-tile__card:not(:disabled))::before {
+  opacity: 1;
+}
+
 .h-media-tile__card {
+  // above the hover card
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
@@ -101,21 +145,12 @@ const length = computed(() => formatDuration(props.durationMs));
   // the chip fill never blends into the surface it sits on
   background: var(--h-chip-bg);
   color: var(--color-text-tertiary);
-  transition: box-shadow 180ms ease;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-}
-
-// a tile that does something lifts on hover, as a card that goes somewhere
-// does (design.md 6.5); dark draws a hairline instead, in the unscoped block
-@media (hover: hover) {
-  .h-media-tile__card:not(:disabled):hover .h-media-tile__poster {
-    box-shadow: var(--shadow-md);
   }
 }
 
@@ -150,16 +185,10 @@ const length = computed(() => formatDuration(props.durationMs));
 </style>
 
 <style lang="scss">
-// Shadows don't read on dark: the hover is a hairline, as on a nav card. An
-// outline rather than an inset shadow, which the picture would cover.
-@media (hover: hover) {
-  [data-theme="dark"]
-    .h-media-tile__card:not(:disabled):hover
-    .h-media-tile__poster,
-  .section-dark .h-media-tile__card:not(:disabled):hover .h-media-tile__poster {
-    box-shadow: none;
-    outline: 1px solid var(--color-stroke-default);
-    outline-offset: -1px;
-  }
+// Shadows don't read on dark: the hover card takes the elevated fill and a
+// hairline instead, as a nav card does.
+[data-theme="dark"] .h-media-tile::before,
+.section-dark .h-media-tile::before {
+  box-shadow: inset 0 0 0 1px var(--color-stroke-default);
 }
 </style>
